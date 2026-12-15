@@ -1,0 +1,433 @@
+{
+  "temple": {
+    "name": "玉聖府",
+    "location": "彰化縣 鹿港鎮",
+    "intro": "於1996年創立朱安堂，於2000年時晉升為玉聖府，主祀瑤池金母、北極先天朱王、齊天大聖，為彰化縣鹿港鎮在地信仰中心。",
+    "address": "彰化縣鹿港鎮頂番里鹿和路四段423巷58弄48號",
+    "phone": "04-7719238",
+    "phoneDisplay": "04-7719238",
+    "openingHours": {
+      "mondayToSaturday": "08:00－20:00",
+      "sunday": "09:00－18:00",
+      "raw": "週一至週六 08:00－20:00 \n 週日 09:00－18:00 "
+    },
+    "logo": "./images/logo3.png",
+    "cloudImage": "./images/cloud-bg.png",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3642.1904011406373!2d120.48571159999999!3d24.094798799999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3469471e8db386dd%3A0x1d8c947a4373672!2z6bm_5riv546J6IGW5bqc!5e0!3m2!1szh-TW!2stw!4v1789059989053!5m2!1szh-TW!2stw"
+  },
+  "social": [
+    {
+      "label": "Facebook 官方粉絲專頁",
+      "url": "https://www.facebook.com/yusheng.family"
+    },
+    {
+      "label": "Facebook 官方社團",
+      "url": "https://www.facebook.com/groups/766171623505265"
+    }
+  ],
+  "navigation": [
+    {
+      "label": "首頁",
+      "href": "./index.html"
+    },
+    {
+      "label": "廟宇公告活動",
+      "href": "./announcements.html"
+    },
+    {
+      "label": "公開資訊",
+      "children": [
+        {
+          "label": "問事時間",
+          "href": "./consultation.html"
+        },
+        {
+          "label": "參拜時間",
+          "href": "./worship-hours.html"
+        }
+      ]
+    },
+    {
+      "label": "直播領獎教學",
+      "href": "./livestream-prize.html"
+    },
+    {
+      "label": "交通資訊",
+      "href": "./index.html#transit"
+    }
+  ],
+  "designTokens": {
+    "colors": {
+      "ink": "#1C1A17",
+      "paper": "#F3ECDD",
+      "cinnabar": "#B3361E",
+      "gold": "#B08D3F",
+      "jade": "#46594A",
+      "smoke": "#8C8576"
+    },
+    "fonts": {
+      "primaryLocal": "LXGWWenKaiMonoTC",
+      "fallbackSerif": "Noto Serif TC",
+      "fallbackSans": "Noto Sans TC"
+    },
+    "fontSizeStorageKey": "yushengfu_font_size"
+  },
+  "history": [
+    {
+      "year": "1996",
+      "title": "創建 朱安堂 ",
+      "text": "當時奉祀神尊為 北極先天朱王、三太子及福德正神。\n當時由三太子 濟世度人。"
+    },
+    {
+      "year": "2000",
+      "title": "更名 玉聖府",
+      "text": ""
+    },
+    {
+      "year": "2013",
+      "title": "入火安座於現今廟地",
+      "text": "主神為 瑤池金母，奉祀五母大天尊、北極先天朱王、道皇娘娘、\n齊天大聖、通天大聖、撼天大聖、混元太子 等眾神佛"
+    }
+  ],
+  "deities": [
+    {
+      "name": "齊天大聖",
+      "role": "大聖太子殿",
+      "image": "./images/deities/R.jpg",
+      "text": "齊天大聖、通天大聖、撼天大聖及眾太子神聖。"
+    },
+    {
+      "name": "瑤池金母",
+      "role": "瑤池仙境",
+      "image": "./images/deities/C.jpg",
+      "text": "慈悲五母、玉皇上帝、三元三品三官大帝與眾神聖。"
+    },
+    {
+      "name": "北極先天朱王",
+      "role": "開基王爺殿",
+      "image": "./images/deities/L.jpg",
+      "text": "北極先天朱王、玄天上帝、月老星君與眾王爺神聖。"
+    }
+  ],
+  "activities": [
+    {
+      "date": "農曆正月初九",
+      "tag": "點燈",
+      "title": "點燈暨祭改",
+      "description": "由大聖爺擇定日期進行啟燈(太歲燈、光明燈)，下午祭改儀式。"
+    },
+    {
+      "date": "農曆四月廿五",
+      "tag": "祝壽",
+      "title": "北極先天朱王聖誕千秋",
+      "description": "北極先天朱王聖誕亦為玉聖府宮慶之日。"
+    },
+    {
+      "date": "農曆七月十五",
+      "tag": "法會",
+      "title": "中元普度慈悲三昧水懺滅罪息災超渡報恩法會",
+      "description": "將延請道侶誦經禮懺 修法渡亡 以祈先靈與無主孤魂超生淨土。"
+    },
+    {
+      "date": "農曆八月初八",
+      "tag": "祝壽",
+      "title": "八八蟠桃聖會",
+      "description": "傳說由西王母娘娘在天界的宴請群仙之日，當天有歌仔戲八仙祝壽活動，歡迎前來參加讓八仙及母娘賜福。"
+    }
+  ],
+  "pages": {
+    "announcements": {
+      "file": "announcements.html",
+      "title": "廟宇公告活動",
+      "categories": [
+        "全部",
+        "重要通知",
+        "法會活動",
+        "直播公告",
+        "異動通知"
+      ],
+      "notices": [
+        {
+          "id": "notice-1",
+          "date": "【待填：YYYY.MM.DD】",
+          "category": "重要通知",
+          "pinned": true,
+          "title": "【待填：最新重要公告標題，例如近期祭典或服務時間異動】",
+          "summary": "【待填：公告摘要，請直接修改本檔 <script> 中的 NOTICES 資料填入實際公告內容。】",
+          "content": "【待填：完整公告內文】\n\n一、活動／事項日期：【待填】\n二、辦理地點：彰化縣鹿港鎮頂番里鹿和路四段423巷58弄48號（玉聖府）\n三、報名或洽詢方式：【待填，或致電 04-7719238】\n四、注意事項：【待填】",
+          "linkLabel": "前往 Facebook 粉專查看貼文",
+          "linkUrl": "https://www.facebook.com/yusheng.family"
+        },
+        {
+          "id": "notice-2",
+          "date": "【待填：YYYY.MM.DD】",
+          "category": "法會活動",
+          "pinned": false,
+          "title": "【待填：近期法會／點燈／祭改報名公告標題】",
+          "summary": "【待填：簡述報名期限、對象與登記方式，點擊卡片可展開完整說明。】",
+          "content": "【待填：完整法會報名辦法】\n\n一、受理項目：【待填，例如太歲燈、光明燈、普度桌等】\n二、受理期間：【待填】\n三、聯絡電話：04-7719238",
+          "linkLabel": "",
+          "linkUrl": ""
+        },
+        {
+          "id": "notice-3",
+          "date": "【待填：YYYY.MM.DD】",
+          "category": "直播公告",
+          "pinned": false,
+          "title": "【待填：直播活動預告或得獎名單公告標題】",
+          "summary": "【待填：說明直播時間、主題與抽獎領獎提醒，亦可直接導引信眾查看直播領獎教學頁。】",
+          "content": "【待填：直播詳細說明與領獎截止期限】\n\n得獎信眾請前往本府「直播領獎教學」頁面完成核對與領獎登記。",
+          "linkLabel": "前往直播領獎教學",
+          "linkUrl": "./livestream-prize.html"
+        }
+      ]
+    },
+    "consultation": {
+      "file": "consultation.html",
+      "title": "公開資訊｜問事時間",
+      "alertBanner": "【待填：若遇重大祭典、神尊聖誕或臨時休辦，請說明最新異動將提前公告於本網站「廟宇公告活動」與官方 Facebook 粉絲專頁。】",
+      "schedule": [
+        {
+          "label": "固定辦事日",
+          "value": "【待填：例如每週＿、或農曆逢＿日】",
+          "note": "【待填：說明依國曆或農曆排定】"
+        },
+        {
+          "label": "現場掛號／報到時間",
+          "value": "【待填：例如 18:30 開始登記】",
+          "note": "【待填：是否有名額限制、是否採現場領取號碼牌或線上預約】"
+        },
+        {
+          "label": "正式開辦時間",
+          "value": "【待填：例如 19:30 開始濟世】",
+          "note": "【待填：依現場號碼順序叫號辦理】"
+        },
+        {
+          "label": "休辦／暫停說明",
+          "value": "【待填：例如農曆年假、特定祭典日休辦】",
+          "note": "出發前可先致電 04-7719238 或查看官方粉專確認。"
+        }
+      ],
+      "steps": [
+        {
+          "step": "01",
+          "title": "掛號登記",
+          "description": "【待填：說明現場領取號碼牌、填寫掛號單，或透過官方管道預約之方式。】"
+        },
+        {
+          "step": "02",
+          "title": "準備基本資料",
+          "description": "【待填：請說明需準備之資料，例如問事者姓名、農曆出生年月日時辰、居住地址與欲請示事項。】"
+        },
+        {
+          "step": "03",
+          "title": "虔誠候號參拜",
+          "description": "【待填：報到後請先向眾神尊上香敬拜，並於指定等候區靜候工作人員叫號。】"
+        },
+        {
+          "step": "04",
+          "title": "依序請示與結緣",
+          "description": "【待填：輪到號碼時請依廟方人員引導就座請示，完成後依現場說明辦理相關事宜。】"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "問事需要費用嗎？",
+          "answer": "【待填：請填入實際規定，例如隨喜功德、酌收掛號／金紙費或免費結緣。】"
+        },
+        {
+          "question": "可以幫家人或親友代為問事嗎？",
+          "answer": "【待填：請填入是否開放代問，以及代問時需攜帶之資料或衣物規範。】"
+        },
+        {
+          "question": "如果錯過叫號怎麼辦？",
+          "answer": "【待填：請填入過號處理規則。】"
+        },
+        {
+          "question": "如何確認當日是否有正常問事？",
+          "answer": "建議於前往前查看本網站「廟宇公告活動」頁、玉聖府 Facebook 官方粉絲專頁，或撥打本府電話 04-7719238 洽詢。"
+        }
+      ]
+    },
+    "worshipHours": {
+      "file": "worship-hours.html",
+      "title": "公開資訊｜參拜時間",
+      "hoursCards": [
+        {
+          "days": "週一至週六",
+          "time": "08:00 － 20:00",
+          "status": "常態開放",
+          "note": "一般平日與週六開放參拜時段"
+        },
+        {
+          "days": "週日",
+          "time": "09:00 － 18:00",
+          "status": "假日開放",
+          "note": "週日開放參拜時段"
+        },
+        {
+          "days": "初一、十五與重要祭典日",
+          "time": "【待填：是否延長開放或維持常態時間】",
+          "status": "節慶說明",
+          "note": "【待填：如農曆春節、神尊聖誕等特殊日期開放規定】"
+        }
+      ],
+      "guidelines": [
+        {
+          "title": "參拜動線與爐數",
+          "content": "【待填：請說明各殿堂參拜順序與使用香支數量，例如天公爐、主殿瑤池仙境、大聖太子殿、開基王爺殿之參拜順序。】"
+        },
+        {
+          "title": "香燭與金紙準備",
+          "content": "【待填：請說明廟內是否備有香品金紙、隨喜添油香或減香環保規範。】"
+        },
+        {
+          "title": "供品與服儀禮儀",
+          "content": "【待填：請說明供品建議、禁拜事項（若有）及入殿衣著禮儀。】"
+        },
+        {
+          "title": "停車與周邊交通",
+          "content": "【待填：請說明汽機車停放位置、巷道進出提醒或無障礙動線資訊。】"
+        }
+      ]
+    },
+    "livestreamPrize": {
+      "file": "livestream-prize.html",
+      "title": "直播領獎教學",
+      "officialChannels": [
+        {
+          "name": "玉聖府 Facebook 官方粉絲專頁",
+          "url": "https://www.facebook.com/yusheng.family",
+          "badge": "官方認證",
+          "description": "本府官方粉絲專頁，直播開播、得獎名單公告與私訊聯繫請認明此專頁。"
+        },
+        {
+          "name": "玉聖府 Facebook 官方社團",
+          "url": "https://www.facebook.com/groups/766171623505265",
+          "badge": "官方社團",
+          "description": "本府官方信眾社團，活動互動與公告同步管道。"
+        },
+        {
+          "name": "官方 LINE ／ 其他指定領獎管道",
+          "url": "",
+          "badge": "【待填】",
+          "description": "【待填：若本府設有官方 LINE 帳號或專用領獎表單連結，請於此填入；若僅限 FB 粉專私訊，可刪除此卡片。】"
+        }
+      ],
+      "steps": [
+        {
+          "step": "01",
+          "title": "核對官方得獎名單並截圖",
+          "description": "直播結束後，請至玉聖府官方 Facebook 粉絲專頁確認正式得獎名單貼文，並截圖保留您的「得獎畫面」或「留言帳號名稱」作為核對憑證。",
+          "tips": [
+            "【待填：說明名單將於直播後多久公布，例如隔日中午 12:00 前公布】",
+            "請務必確認貼文來自玉聖府官方粉絲專頁，避免誤信假帳號留言。"
+          ]
+        },
+        {
+          "step": "02",
+          "title": "於期限內私訊官方管道",
+          "description": "請使用「得獎本人之帳號」主動私訊玉聖府官方粉絲專頁（或指定聯繫管道），並貼上得獎截圖與下方回傳資料範本。",
+          "tips": [
+            "領獎回覆截止期限：【待填：例如得獎名單公布後 ＿ 日內完成回覆，逾期視同放棄】",
+            "請勿點擊來路不明的外部表單或陌生私訊連結。"
+          ]
+        },
+        {
+          "step": "03",
+          "title": "填寫並核對領獎基本資料",
+          "description": "請依下方「領獎資料回傳範本」提供正確收件或領取資訊，待廟方小編回覆「已登記完成」即完成核對。",
+          "tips": [
+            "【待填：說明需提供的欄位，例如直播日期、獎項名稱、真實姓名、聯絡電話、領取方式】",
+            "若選擇親臨本府領取，請備註預計前來領取之日期與時段。"
+          ]
+        },
+        {
+          "step": "04",
+          "title": "親臨本府領取或等候寄送",
+          "description": "完成核對後，依您選擇的領取方式於開放時間親臨玉聖府領取，或等候廟方安排寄送。",
+          "tips": [
+            "親臨領取地點：彰化縣鹿港鎮頂番里鹿和路四段423巷58弄48號（請於開放時間內前往）",
+            "【待填：說明現場領取需出示之核對方式，以及寄送作業天數與運費規定】"
+          ]
+        }
+      ],
+      "replyTemplate": "【玉聖府直播領獎登記】\n直播日期：【請填寫日期】\nFacebook 帳號名稱：【請填寫得獎帳號】\n得獎獎項：【請填寫獎項名稱】\n收件人／領獎人姓名：【請填寫真實姓名】\n聯絡電話：【請填寫手機號碼】\n領取方式：【親臨本府領取 / 寄送（請擇一）】\n寄送地址或超商門市：【若選擇寄送請填寫】",
+      "claimMethods": [
+        {
+          "title": "親臨本府領取",
+          "badge": "免運費",
+          "items": [
+            "地點：彰化縣鹿港鎮頂番里鹿和路四段423巷58弄48號（玉聖府）",
+            "開放時間：週一至週六 08:00－20:00、週日 09:00－18:00",
+            "洽詢電話：04-7719238",
+            "【待填：現場領取期限、需出示之身分或手機帳號畫面規定】"
+          ]
+        },
+        {
+          "title": "寄送領取",
+          "badge": "【待填：運費方式】",
+          "items": [
+            "寄送方式：【待填：例如超商店到店／宅配／郵寄】",
+            "運費規定：【待填：例如廟方負擔、自付運費或貨到付款】",
+            "寄出時程：【待填：例如確認資料後 ＿ 個工作天內寄出】",
+            "注意事項：【待填：例如未取件退回之處理規則】"
+          ]
+        }
+      ],
+      "antiScamNotice": [
+        "玉聖府不會以私人帳號要求您操作 ATM、提供銀行存摺密碼或點擊不明網址填寫信用卡資料。",
+        "所有直播得獎通知皆以「玉聖府官方 Facebook 粉絲專頁」公告為準，如有疑問請直接致電本府 04-7719238 查證。"
+      ],
+      "faqs": [
+        {
+          "question": "超過領獎期限還可以補領嗎？",
+          "answer": "【待填：請填入逾期處理規則，例如逾期視同放棄得獎資格，或需提前告知保留。】"
+        },
+        {
+          "question": "可以請親友代為到玉聖府領取獎品嗎？",
+          "answer": "【待填：請填入是否開放代領及代領核對方式。】"
+        },
+        {
+          "question": "寄送地址填錯或需要更改領取方式怎麼辦？",
+          "answer": "【待填：請說明於寄出前聯繫官方粉專小編或致電 04-7719238 協助修改。】"
+        }
+      ]
+    }
+  },
+  "externalResources": [
+    {
+      "name": "Tailwind CSS Play CDN",
+      "url": "https://cdn.tailwindcss.com",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "note": "線上即時樣式解析，不收錄於本機壓縮檔"
+    },
+    {
+      "name": "Google Fonts (Noto Sans TC / Noto Serif TC)",
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "note": "備援字體服務，不收錄於本機壓縮檔"
+    },
+    {
+      "name": "Google Maps Embed",
+      "url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3642.1904011406373!2d120.48571159999999!3d24.094798799999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3469471e8db386dd%3A0x1d8c947a4373672!2z6bm_5riv546J6IGW5bqc!5e0!3m2!1szh-TW!2stw!4v1789059989053!5m2!1szh-TW!2stw",
+      "usedIn": [
+        "index.html",
+        "worship-hours.html"
+      ],
+      "note": "互動地圖嵌入服務，不收錄於本機壓縮檔"
+    }
+  ]
+}

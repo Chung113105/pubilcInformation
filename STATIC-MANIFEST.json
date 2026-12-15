@@ -1,0 +1,192 @@
+{
+  "packageName": "yushengfu-static-data-pack",
+  "excludedUnusedOriginalFiles": [
+    "images/logo.png",
+    "images/logo2.png",
+    "images/README.md"
+  ],
+  "includedFiles": [
+    {
+      "path": "fonts/LXGWWenKaiMonoTC-Light.ttf",
+      "type": "local_asset",
+      "bytes": 13765352,
+      "description": "字體檔（字重 300）",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "source": "temple-site-main/public/fonts/LXGWWenKaiMonoTC-Light.ttf"
+    },
+    {
+      "path": "fonts/LXGWWenKaiMonoTC-Regular.ttf",
+      "type": "local_asset",
+      "bytes": 13121620,
+      "description": "字體檔（字重 400）",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "source": "temple-site-main/public/fonts/LXGWWenKaiMonoTC-Regular.ttf"
+    },
+    {
+      "path": "fonts/LXGWWenKaiMonoTC-Bold.ttf",
+      "type": "local_asset",
+      "bytes": 12883760,
+      "description": "字體檔（字重 700）",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "source": "temple-site-main/public/fonts/LXGWWenKaiMonoTC-Bold.ttf"
+    },
+    {
+      "path": "images/logo3.png",
+      "type": "local_asset",
+      "bytes": 262672,
+      "description": "網站標誌與分頁圖示",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "source": "temple-site-main/public/images/logo3.png"
+    },
+    {
+      "path": "images/cloud-bg.png",
+      "type": "local_asset",
+      "bytes": 4147779,
+      "description": "全站固定雲紋背景圖",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "source": "temple-site-main/public/images/cloud-bg.png"
+    },
+    {
+      "path": "images/deities/R.jpg",
+      "type": "local_asset",
+      "bytes": 3500548,
+      "description": "大聖太子殿－齊天大聖照片",
+      "usedIn": [
+        "index.html",
+        "worship-hours.html"
+      ],
+      "source": "temple-site-main/public/images/deities/R.jpg"
+    },
+    {
+      "path": "images/deities/C.jpg",
+      "type": "local_asset",
+      "bytes": 4825742,
+      "description": "瑤池仙境－瑤池金母照片",
+      "usedIn": [
+        "index.html",
+        "worship-hours.html"
+      ],
+      "source": "temple-site-main/public/images/deities/C.jpg"
+    },
+    {
+      "path": "images/deities/L.jpg",
+      "type": "local_asset",
+      "bytes": 3704283,
+      "description": "開基王爺殿－北極先天朱王照片",
+      "usedIn": [
+        "index.html",
+        "worship-hours.html"
+      ],
+      "source": "temple-site-main/public/images/deities/L.jpg"
+    },
+    {
+      "path": "data/site-data.json",
+      "type": "extracted_static_data",
+      "bytes": 18156,
+      "description": "從 5 個靜態 HTML 頁面完整彙整的結構化靜態文字資料、設計色碼與外部資源清單",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "source": "extracted_from_5_static_html_pages"
+    },
+    {
+      "path": ".nojekyll",
+      "type": "config",
+      "bytes": 0,
+      "description": "關閉 GitHub Pages 預設 Jekyll 處理",
+      "usedIn": [
+        "GitHub Pages"
+      ],
+      "source": "generated_for_github_pages"
+    },
+    {
+      "path": "robots.txt",
+      "type": "config",
+      "bytes": 82,
+      "description": "搜尋引擎爬蟲設定檔",
+      "usedIn": [
+        "GitHub Pages"
+      ],
+      "source": "temple-site-main/public/robots.txt"
+    },
+    {
+      "path": "sitemap.xml",
+      "type": "config",
+      "bytes": 873,
+      "description": "全站 5 頁網站地圖",
+      "usedIn": [
+        "GitHub Pages"
+      ],
+      "source": "updated_for_5_static_pages"
+    }
+  ],
+  "externalResourcesNotBundled": [
+    {
+      "name": "Tailwind CSS Play CDN",
+      "url": "https://cdn.tailwindcss.com",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "note": "線上即時樣式解析，不收錄於本機壓縮檔"
+    },
+    {
+      "name": "Google Fonts (Noto Sans TC / Noto Serif TC)",
+      "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap",
+      "usedIn": [
+        "index.html",
+        "announcements.html",
+        "consultation.html",
+        "worship-hours.html",
+        "livestream-prize.html"
+      ],
+      "note": "備援字體服務，不收錄於本機壓縮檔"
+    },
+    {
+      "name": "Google Maps Embed",
+      "url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3642.1904011406373!2d120.48571159999999!3d24.094798799999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3469471e8db386dd%3A0x1d8c947a4373672!2z6bm_5riv546J6IGW5bqc!5e0!3m2!1szh-TW!2stw!4v1789059989053!5m2!1szh-TW!2stw",
+      "usedIn": [
+        "index.html",
+        "worship-hours.html"
+      ],
+      "note": "互動地圖嵌入服務，不收錄於本機壓縮檔"
+    }
+  ]
+}

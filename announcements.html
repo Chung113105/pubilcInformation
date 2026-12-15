@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>廟宇公告活動｜玉聖府</title>
+  <meta name="description" content="彰化縣鹿港鎮玉聖府最新公告、法會通知與年度固定祭典活動一覽。" />
+  <link rel="icon" href="./images/logo3.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1C1A17',
+            paper: '#F3ECDD',
+            cinnabar: '#B3361E',
+            gold: '#B08D3F',
+            jade: '#46594A',
+            smoke: '#8C8576'
+          },
+          fontFamily: {
+            display: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif'],
+            body: ['LXGWWenKaiMonoTC', '"Noto Sans TC"', 'sans-serif'],
+            chen: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif'],
+            seal: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif'],
+            Bakudai: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif']
+          },
+          letterSpacing: {
+            wider2: '0.25em'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+    html[data-font-size="lg"] { font-size: 18px; }
+    html[data-font-size="xl"] { font-size: 20px; }
+
+    @font-face {
+      font-family: 'LXGWWenKaiMonoTC';
+      src: url('./fonts/LXGWWenKaiMonoTC-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'LXGWWenKaiMonoTC';
+      src: url('./fonts/LXGWWenKaiMonoTC-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'LXGWWenKaiMonoTC';
+      src: url('./fonts/LXGWWenKaiMonoTC-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    .body-background {
+      position: fixed;
+      width: 100%;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background-color: #F3ECDD;
+      background-image: url('./images/cloud-bg.png');
+      background-position: 50% 50%;
+      background-repeat: no-repeat;
+      background-size: contain;
+      z-index: -1;
+    }
+
+    .incense-divider {
+      display: block;
+      width: 100%;
+      height: 88px;
+      overflow: visible;
+    }
+    .incense-path {
+      fill: none;
+      stroke: #B08D3F;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .incense-path.is-visible {
+      stroke-dashoffset: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .incense-path { stroke-dashoffset: 0 !important; transition: none !important; }
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #B08D3F;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-body antialiased" data-page="announcements">
+  <div class="body-background" aria-hidden="true"></div>
+  <div class="flex min-h-screen flex-col">
+    <!-- 共用導覽列（各獨立頁面皆使用相對路徑互轉，完全相容 GitHub Pages） -->
+    <header class="sticky top-0 z-50 border-b border-gold/20 bg-ink/95 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 md:py-6" aria-label="主導覽列">
+        <a href="./index.html" class="flex shrink-0 items-center gap-3 font-display text-xl font-bold tracking-wider2 text-paper">
+          <img
+            src="./images/logo3.png"
+            alt="玉聖府"
+            class="h-11 w-auto object-contain md:h-12"
+            onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden text-gold">玉聖府</span>
+        </a>
+
+        <!-- 桌機版導覽連結 -->
+        <ul class="hidden items-center gap-6 font-body text-base tracking-wide lg:gap-8 lg:text-lg md:flex">
+          <li>
+            <a href="./index.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">首頁</a>
+          </li>
+          <li>
+            <a href="./announcements.html" class="whitespace-nowrap py-2 transition-colors border-b-2 border-gold font-bold text-gold">廟宇公告活動</a>
+          </li>
+          <li class="relative" id="public-dropdown-wrapper">
+            <button
+              type="button"
+              id="public-dropdown-btn"
+              class="inline-flex items-center gap-1.5 whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="public-dropdown-menu"
+            >
+              <span>公開資訊</span>
+              <svg id="public-dropdown-arrow" class="h-4 w-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div id="public-dropdown-menu" class="absolute left-0 top-full hidden pt-2">
+              <ul class="min-w-[11rem] rounded-sm border border-gold/25 bg-ink/95 py-2 shadow-xl">
+                <li>
+                  <a href="./consultation.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors text-paper/85 hover:bg-gold/10 hover:text-gold">問事時間</a>
+                </li>
+                <li>
+                  <a href="./worship-hours.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors text-paper/85 hover:bg-gold/10 hover:text-gold">參拜時間</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a href="./livestream-prize.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">直播領獎教學</a>
+          </li>
+          <li>
+            <a href="./index.html#transit" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">交通資訊</a>
+          </li>
+        </ul>
+
+        <!-- 右側：字級切換 + 手機版漢堡鈕 -->
+        <div class="flex items-center gap-3">
+          <div class="hidden items-center rounded-sm border border-gold/30 p-0.5 text-xs sm:flex" role="group" aria-label="字體大小切換">
+            <button type="button" data-font-btn="base" class="rounded-sm px-2 py-1 text-paper/80 transition-colors hover:text-gold">標準</button>
+            <button type="button" data-font-btn="lg" class="rounded-sm px-2 py-1 text-paper/80 transition-colors hover:text-gold">放大</button>
+            <button type="button" data-font-btn="xl" class="rounded-sm px-2 py-1 text-paper/80 transition-colors hover:text-gold">特大</button>
+          </div>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="rounded-sm p-2 text-paper md:hidden"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="切換導覽選單"
+          >
+            <svg id="mobile-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+            <svg id="mobile-icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- 手機版展開選單 -->
+      <div id="mobile-menu" class="hidden border-t border-gold/20 bg-ink px-6 py-4 md:hidden">
+        <ul class="flex flex-col gap-1 font-body text-base">
+          <li><a href="./index.html" class="block py-2.5 text-paper/85 hover:text-gold">首頁</a></li>
+          <li><a href="./announcements.html" class="block py-2.5 font-bold text-gold">廟宇公告活動</a></li>
+          <li class="pt-2">
+            <p class="py-1 text-xs font-bold tracking-wider2 text-gold">公開資訊</p>
+            <ul class="ml-3 border-l border-gold/25 pl-4">
+              <li><a href="./consultation.html" class="block py-2 text-paper/85 hover:text-gold">問事時間</a></li>
+              <li><a href="./worship-hours.html" class="block py-2 text-paper/85 hover:text-gold">參拜時間</a></li>
+            </ul>
+          </li>
+          <li><a href="./livestream-prize.html" class="block py-2.5 text-paper/85 hover:text-gold">直播領獎教學</a></li>
+          <li><a href="./index.html#transit" class="block py-2.5 text-paper/85 hover:text-gold">交通資訊</a></li>
+        </ul>
+
+        <div class="mt-4 flex items-center gap-2 border-t border-gold/15 pt-4 text-xs text-paper/70">
+          <span>字體大小：</span>
+          <button type="button" data-font-btn="base" class="rounded-sm border border-gold/30 px-2.5 py-1">標準</button>
+          <button type="button" data-font-btn="lg" class="rounded-sm border border-gold/30 px-2.5 py-1">放大</button>
+          <button type="button" data-font-btn="xl" class="rounded-sm border border-gold/30 px-2.5 py-1">特大</button>
+        </div>
+      </div>
+    </header>
+    <!-- 獨立頁面頁首橫幅 -->
+    <section class="relative overflow-hidden border-b border-gold/20 bg-white/80 px-6 py-14 backdrop-blur-[2px] md:py-20">
+      <div class="pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true">
+        <div class="h-full w-full" style="background-image: repeating-linear-gradient(90deg, #B08D3F 0, #B08D3F 1px, transparent 1px, transparent 64px)"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-5xl">
+        <nav aria-label="頁面位置" class="mb-6 flex flex-wrap items-center gap-2 font-body text-xs tracking-wide text-smoke">
+          <a href="./index.html" class="transition-colors hover:text-cinnabar">首頁</a>
+          <span aria-hidden="true">/</span>
+          
+          <span class="font-bold text-ink">廟宇公告活動</span>
+        </nav>
+
+        <p class="font-body text-xs tracking-wider2 text-cinnabar sm:text-sm">ANNOUNCEMENTS & EVENTS</p>
+        <h1 class="mt-3 font-display text-3xl font-black tracking-wide text-ink sm:text-4xl md:text-5xl">廟宇公告活動</h1>
+        <div class="mt-5 h-px w-16 bg-gold"></div>
+        <p class="mt-5 max-w-2xl font-body text-sm leading-loose text-ink/75 sm:text-base">彙整玉聖府最新臨時公告、法會報名通知與年度固定祭典行程。</p>
+        
+      </div>
+    </section>
+    <main class="flex-1">
+      <!-- 區塊一：最新公告（分類篩選 + 搜尋 + 詳情彈窗） -->
+      <section class="bg-paper/85 px-6 py-16 backdrop-blur-[2px] md:py-20">
+        <div class="mx-auto max-w-5xl">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p class="font-body text-xs tracking-wider2 text-cinnabar">LATEST NOTICES</p>
+              <h2 class="mt-2 font-seal text-3xl font-bold text-ink">最新公告</h2>
+            </div>
+
+            <div class="w-full md:w-72">
+              <label for="notice-search" class="sr-only">搜尋公告關鍵字</label>
+              <input
+                id="notice-search"
+                type="search"
+                placeholder="搜尋公告標題或內容..."
+                class="w-full rounded-sm border border-gold/40 bg-white/90 px-4 py-2.5 font-body text-sm text-ink placeholder:text-smoke focus:border-cinnabar focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div id="notice-categories" class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="公告分類篩選"></div>
+          <div id="notice-list" class="mt-10 grid gap-5"></div>
+        </div>
+      </section>
+
+    <div class="incense-divider bg-paper/85" aria-hidden="true">
+      <svg viewBox="0 0 400 96" preserveAspectRatio="none" class="mx-auto h-full w-full max-w-3xl">
+        <path class="incense-path" d="M10,48 C 60,10 100,86 150,48 S 240,10 280,48 S 360,86 390,48" />
+      </svg>
+    </div>
+
+      <!-- 區塊二：年度固定活動（取自原網站玉聖府真實資料） -->
+      <section class="bg-paper/85 px-6 py-16 backdrop-blur-[2px] md:py-20">
+        <div class="mx-auto max-w-5xl">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="font-body text-xs tracking-wider2 text-cinnabar">ANNUAL FESTIVALS</p>
+              <h2 class="mt-2 font-seal text-3xl font-bold text-ink">年度固定祭典與活動</h2>
+              <p class="mt-2 font-body text-sm text-smoke">本府每年固定舉辦之祭典與法會（依農曆日期排定）</p>
+            </div>
+            <div id="activity-tags" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <ul id="activity-list" class="mt-10 divide-y divide-ink/10 border-y border-ink/10"></ul>
+        </div>
+      </section>
+
+      <!-- 區塊三：官方社群與電話洽詢 -->
+      <section class="bg-ink px-6 py-16 text-paper">
+        <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p class="font-body text-xs tracking-wider2 text-gold">STAY UPDATED</p>
+            <h2 class="mt-2 font-display text-2xl font-bold">活動報名與即時通知</h2>
+            <p class="mt-2 font-body text-sm text-paper/75">
+              如欲確認最新法會詳情或臨時公告，歡迎追蹤本府官方社群或致電
+              <a href="tel:04-7719238" class="font-bold text-gold underline-offset-4 hover:underline">04-7719238</a>
+              洽詢。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://www.facebook.com/yusheng.family" target="_blank" rel="noopener noreferrer" class="rounded-sm border border-gold px-5 py-2.5 font-body text-sm text-gold transition-colors hover:bg-gold hover:text-ink">
+              Facebook 官方粉絲專頁 ↗
+            </a>
+            <a href="https://www.facebook.com/groups/766171623505265" target="_blank" rel="noopener noreferrer" class="rounded-sm border border-gold px-5 py-2.5 font-body text-sm text-gold transition-colors hover:bg-gold hover:text-ink">
+              Facebook 官方社團 ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 公告詳情彈窗 Modal -->
+    <div id="notice-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-gold/40 bg-paper p-6 shadow-2xl sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-category" class="rounded-sm bg-cinnabar/10 px-2.5 py-0.5 font-body text-xs font-bold text-cinnabar"></span>
+            <time id="modal-date" class="font-body text-xs text-smoke"></time>
+          </div>
+          <button type="button" id="modal-close-x" class="rounded-sm p-1 text-smoke transition-colors hover:bg-ink/10 hover:text-ink" aria-label="關閉公告視窗">✕</button>
+        </div>
+
+        <h3 id="modal-title" class="mt-4 font-display text-2xl font-bold text-ink"></h3>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p id="modal-content" class="mt-5 whitespace-pre-line font-body text-sm leading-loose text-ink/85 sm:text-base"></p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-5">
+          <a id="modal-link" href="#" class="hidden rounded-sm bg-cinnabar px-5 py-2 font-body text-sm font-bold text-paper transition-colors hover:bg-cinnabar/85"></a>
+          <button type="button" id="modal-close-btn" class="ml-auto rounded-sm border border-ink/20 px-5 py-2 font-body text-sm text-ink transition-colors hover:bg-ink hover:text-paper">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+    <!-- 共用頁尾 -->
+    <footer class="border-t border-gold/15 bg-ink px-6 py-12 text-center text-paper/60">
+      <div class="mx-auto max-w-5xl">
+        <p class="font-display text-lg font-bold tracking-wider2 text-gold">玉聖府</p>
+        <p class="mt-2 font-body text-xs tracking-wide text-paper/70">
+          彰化縣鹿港鎮頂番里鹿和路四段423巷58弄48號 ｜
+          <a href="tel:04-7719238" class="transition-colors hover:text-gold">04-7719238</a>
+        </p>
+
+        <nav class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-body text-xs text-paper/75" aria-label="頁尾快速連結">
+          <a href="./index.html" class="transition-colors hover:text-gold">首頁</a>
+          <a href="./announcements.html" class="transition-colors hover:text-gold">廟宇公告活動</a>
+          <a href="./consultation.html" class="transition-colors hover:text-gold">公開資訊：問事時間</a>
+          <a href="./worship-hours.html" class="transition-colors hover:text-gold">公開資訊：參拜時間</a>
+          <a href="./livestream-prize.html" class="transition-colors hover:text-gold">直播領獎教學</a>
+        </nav>
+
+        <div class="mt-4 flex flex-wrap justify-center gap-3 text-xs">
+          <a href="https://www.facebook.com/yusheng.family" target="_blank" rel="noopener noreferrer" class="rounded-sm border border-gold/25 px-3 py-1 text-gold/90 transition-colors hover:border-gold hover:bg-gold/10">
+            Facebook 官方粉絲專頁 ↗
+          </a>
+          <a href="https://www.facebook.com/groups/766171623505265" target="_blank" rel="noopener noreferrer" class="rounded-sm border border-gold/25 px-3 py-1 text-gold/90 transition-colors hover:border-gold hover:bg-gold/10">
+            Facebook 官方社團 ↗
+          </a>
+        </div>
+
+        <p class="mt-6 font-body text-xs text-paper/45">© <span id="copyright-year">2026</span> 玉聖府 All Rights Reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 共用互動腳本：導覽列下拉、手機版選單、字級跨頁記憶、香煙線動畫 -->
+  <script>
+    (function () {
+      var yearEl = document.getElementById('copyright-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 桌機版「公開資訊」下拉選單
+      var dropWrapper = document.getElementById('public-dropdown-wrapper');
+      var dropBtn = document.getElementById('public-dropdown-btn');
+      var dropMenu = document.getElementById('public-dropdown-menu');
+      var dropArrow = document.getElementById('public-dropdown-arrow');
+
+      function setDropdown(open) {
+        if (!dropMenu || !dropBtn) return;
+        dropMenu.classList.toggle('hidden', !open);
+        dropBtn.setAttribute('aria-expanded', String(open));
+        if (dropArrow) dropArrow.classList.toggle('rotate-180', open);
+      }
+
+      if (dropWrapper && dropBtn && dropMenu) {
+        dropWrapper.addEventListener('mouseenter', function () { setDropdown(true); });
+        dropWrapper.addEventListener('mouseleave', function () { setDropdown(false); });
+        dropBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setDropdown(dropMenu.classList.contains('hidden'));
+        });
+        document.addEventListener('click', function (e) {
+          if (!dropWrapper.contains(e.target)) setDropdown(false);
+        });
+      }
+
+      // 手機版選單切換
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('mobile-icon-open');
+      var iconClose = document.getElementById('mobile-icon-close');
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !mobileBtn) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+        if (iconOpen) iconOpen.classList.toggle('hidden', open);
+        if (iconClose) iconClose.classList.toggle('hidden', !open);
+      }
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          setMobileMenu(mobileMenu.classList.contains('hidden'));
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          setDropdown(false);
+          setMobileMenu(false);
+        }
+      });
+
+      // 字體大小跨頁記憶（使用 localStorage）
+      var fontBtns = document.querySelectorAll('[data-font-btn]');
+      function applyFontSize(size) {
+        if (size === 'lg' || size === 'xl') {
+          document.documentElement.setAttribute('data-font-size', size);
+        } else {
+          document.documentElement.removeAttribute('data-font-size');
+          size = 'base';
+        }
+        try { localStorage.setItem('yushengfu_font_size', size); } catch (e) {}
+        fontBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-font-btn') === size;
+          btn.classList.toggle('bg-gold', active);
+          btn.classList.toggle('text-ink', active);
+          btn.classList.toggle('font-bold', active);
+        });
+      }
+
+      var savedSize = 'base';
+      try { savedSize = localStorage.getItem('yushengfu_font_size') || 'base'; } catch (e) {}
+      applyFontSize(savedSize);
+
+      fontBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFontSize(btn.getAttribute('data-font-btn'));
+        });
+      });
+
+      // 香煙分隔線滾動動畫
+      var paths = document.querySelectorAll('.incense-path');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        }, { threshold: 0.35 });
+        paths.forEach(function (p) { observer.observe(p); });
+      } else {
+        paths.forEach(function (p) { p.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+  <!-- 本頁資料與互動邏輯（日後新增或修改公告只需編輯下方 NOTICES 陣列） -->
+  <script>
+    (function () {
+      var CATEGORIES = ['全部', '重要通知', '法會活動', '直播公告', '異動通知'];
+
+      var NOTICES = [
+        {
+          id: 'notice-1',
+          date: '【待填：YYYY.MM.DD】',
+          category: '重要通知',
+          pinned: true,
+          title: '【待填：最新重要公告標題，例如近期祭典或服務時間異動】',
+          summary: '【待填：公告摘要，請直接修改本檔 <script> 中的 NOTICES 資料填入實際公告內容。】',
+          content: '【待填：完整公告內文】\n\n一、活動／事項日期：【待填】\n二、辦理地點：彰化縣鹿港鎮頂番里鹿和路四段423巷58弄48號（玉聖府）\n三、報名或洽詢方式：【待填，或致電 04-7719238】\n四、注意事項：【待填】',
+          linkLabel: '前往 Facebook 粉專查看貼文',
+          linkUrl: 'https://www.facebook.com/yusheng.family'
+        },
+        {
+          id: 'notice-2',
+          date: '【待填：YYYY.MM.DD】',
+          category: '法會活動',
+          pinned: false,
+          title: '【待填：近期法會／點燈／祭改報名公告標題】',
+          summary: '【待填：簡述報名期限、對象與登記方式，點擊卡片可展開完整說明。】',
+          content: '【待填：完整法會報名辦法】\n\n一、受理項目：【待填，例如太歲燈、光明燈、普度桌等】\n二、受理期間：【待填】\n三、聯絡電話：04-7719238',
+          linkLabel: '',
+          linkUrl: ''
+        },
+        {
+          id: 'notice-3',
+          date: '【待填：YYYY.MM.DD】',
+          category: '直播公告',
+          pinned: false,
+          title: '【待填：直播活動預告或得獎名單公告標題】',
+          summary: '【待填：說明直播時間、主題與抽獎領獎提醒，亦可直接導引信眾查看直播領獎教學頁。】',
+          content: '【待填：直播詳細說明與領獎截止期限】\n\n得獎信眾請前往本府「直播領獎教學」頁面完成核對與領獎登記。',
+          linkLabel: '前往直播領獎教學',
+          linkUrl: './livestream-prize.html'
+        }
+      ];
+
+      // 玉聖府原網站年度固定活動
+      var ACTIVITIES = [
+        { date: '農曆正月初九', tag: '點燈', title: '點燈暨祭改', description: '由大聖爺擇定日期進行啟燈(太歲燈、光明燈)，下午祭改儀式。' },
+        { date: '農曆四月廿五', tag: '祝壽', title: '北極先天朱王聖誕千秋', description: '北極先天朱王聖誕亦為玉聖府宮慶之日。' },
+        { date: '農曆七月十五', tag: '法會', title: '中元普度慈悲三昧水懺滅罪息災超渡報恩法會', description: '將延請道侶誦經禮懺 修法渡亡 以祈先靈與無主孤魂超生淨土。' },
+        { date: '農曆八月初八', tag: '祝壽', title: '八八蟠桃聖會', description: '傳說由西王母娘娘在天界的宴請群仙之日，當天有歌仔戲八仙祝壽活動，歡迎前來參加讓八仙及母娘賜福。' }
+      ];
+
+      var selectedCategory = '全部';
+      var searchQuery = '';
+      var selectedActivityTag = '全部';
+
+      var catContainer = document.getElementById('notice-categories');
+      var noticeList = document.getElementById('notice-list');
+      var searchInput = document.getElementById('notice-search');
+      var actTagsContainer = document.getElementById('activity-tags');
+      var actList = document.getElementById('activity-list');
+
+      var modal = document.getElementById('notice-modal');
+      var modalCategory = document.getElementById('modal-category');
+      var modalDate = document.getElementById('modal-date');
+      var modalTitle = document.getElementById('modal-title');
+      var modalContent = document.getElementById('modal-content');
+      var modalLink = document.getElementById('modal-link');
+
+      function escHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderCategories() {
+        catContainer.innerHTML = CATEGORIES.map(function (cat) {
+          var active = cat === selectedCategory;
+          var cls = active
+            ? 'border-cinnabar bg-cinnabar font-bold text-paper'
+            : 'border-ink/15 bg-white/70 text-ink/80 hover:border-gold hover:text-cinnabar';
+          return '<button type="button" role="tab" aria-selected="' + active + '" data-cat="' + escHtml(cat) + '" class="rounded-sm border px-4 py-1.5 font-body text-sm transition-colors ' + cls + '">' + escHtml(cat) + '</button>';
+        }).join('');
+
+        catContainer.querySelectorAll('button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedCategory = btn.getAttribute('data-cat');
+            renderCategories();
+            renderNotices();
+          });
+        });
+      }
+
+      function openModal(notice) {
+        modalCategory.textContent = notice.category;
+        modalDate.textContent = notice.date;
+        modalTitle.textContent = notice.title;
+        modalContent.textContent = notice.content;
+
+        if (notice.linkUrl) {
+          modalLink.href = notice.linkUrl;
+          modalLink.textContent = notice.linkLabel || '前往相關連結';
+          if (notice.linkUrl.indexOf('http') === 0) {
+            modalLink.target = '_blank';
+            modalLink.rel = 'noopener noreferrer';
+          } else {
+            modalLink.removeAttribute('target');
+            modalLink.removeAttribute('rel');
+          }
+          modalLink.classList.remove('hidden');
+        } else {
+          modalLink.classList.add('hidden');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function renderNotices() {
+        var q = searchQuery.toLowerCase();
+        var filtered = NOTICES.filter(function (n) {
+          var matchCat = selectedCategory === '全部' || n.category === selectedCategory;
+          var matchQ = !q || n.title.toLowerCase().indexOf(q) !== -1 || n.summary.toLowerCase().indexOf(q) !== -1 || n.content.toLowerCase().indexOf(q) !== -1;
+          return matchCat && matchQ;
+        });
+
+        if (!filtered.length) {
+          noticeList.innerHTML =
+            '<div class="rounded-sm border border-dashed border-gold/40 bg-white/60 px-6 py-12 text-center">' +
+            '<p class="font-body text-sm text-smoke">查無符合篩選條件的公告項目。</p>' +
+            '<button type="button" id="reset-notice-filter" class="mt-4 rounded-sm border border-gold px-4 py-1.5 font-body text-xs font-bold text-ink hover:bg-gold/15">重設篩選條件</button>' +
+            '</div>';
+          var resetBtn = document.getElementById('reset-notice-filter');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              selectedCategory = '全部';
+              searchQuery = '';
+              searchInput.value = '';
+              renderCategories();
+              renderNotices();
+            });
+          }
+          return;
+        }
+
+        noticeList.innerHTML = filtered.map(function (n) {
+          var pinBadge = n.pinned ? '<span class="rounded-sm bg-cinnabar px-2 py-0.5 font-body text-xs font-bold text-paper">置頂</span>' : '';
+          return (
+            '<article tabindex="0" role="button" data-id="' + escHtml(n.id) + '" class="group cursor-pointer rounded-sm border border-gold/25 bg-white/85 p-6 transition-all hover:border-gold hover:shadow-md">' +
+              '<div class="flex flex-wrap items-center gap-2.5">' +
+                pinBadge +
+                '<span class="rounded-sm bg-cinnabar/10 px-2.5 py-0.5 font-body text-xs font-bold text-cinnabar">' + escHtml(n.category) + '</span>' +
+                '<time class="font-body text-xs text-smoke">' + escHtml(n.date) + '</time>' +
+              '</div>' +
+              '<h3 class="mt-3 font-display text-xl font-bold text-ink transition-colors group-hover:text-cinnabar">' + escHtml(n.title) + '</h3>' +
+              '<p class="mt-2 font-body text-sm leading-relaxed text-smoke">' + escHtml(n.summary) + '</p>' +
+              '<p class="mt-4 inline-flex items-center gap-1 font-body text-xs font-bold text-gold group-hover:text-cinnabar">閱讀完整公告 →</p>' +
+            '</article>'
+          );
+        }).join('');
+
+        noticeList.querySelectorAll('article').forEach(function (card) {
+          var notice = NOTICES.find(function (n) { return n.id === card.getAttribute('data-id'); });
+          if (!notice) return;
+          card.addEventListener('click', function () { openModal(notice); });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openModal(notice);
+            }
+          });
+        });
+      }
+
+      function renderActivities() {
+        var tags = ['全部', '點燈', '祝壽', '法會'];
+        actTagsContainer.innerHTML = tags.map(function (t) {
+          var active = t === selectedActivityTag;
+          var cls = active
+            ? 'border-gold bg-ink font-bold text-gold'
+            : 'border-ink/15 bg-white/70 text-ink/75 hover:border-gold';
+          return '<button type="button" data-act-tag="' + escHtml(t) + '" class="rounded-sm border px-3 py-1 font-body text-xs transition-colors ' + cls + '">' + escHtml(t) + '</button>';
+        }).join('');
+
+        actTagsContainer.querySelectorAll('button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedActivityTag = btn.getAttribute('data-act-tag');
+            renderActivities();
+          });
+        });
+
+        var list = selectedActivityTag === '全部'
+          ? ACTIVITIES
+          : ACTIVITIES.filter(function (a) { return a.tag === selectedActivityTag; });
+
+        actList.innerHTML = list.map(function (a) {
+          return (
+            '<li>' +
+              '<div class="flex flex-col gap-3 py-6 sm:flex-row sm:items-baseline sm:gap-6">' +
+                '<time class="w-32 shrink-0 font-body text-sm font-bold text-gold">' + escHtml(a.date) + '</time>' +
+                '<span class="w-fit shrink-0 rounded-sm bg-cinnabar/10 px-2.5 py-0.5 font-body text-xs font-bold tracking-wide text-cinnabar">' + escHtml(a.tag) + '</span>' +
+                '<div>' +
+                  '<h3 class="font-display text-lg font-bold text-ink">' + escHtml(a.title) + '</h3>' +
+                  '<p class="mt-1.5 whitespace-pre-line font-body text-sm leading-relaxed text-smoke">' + escHtml(a.description) + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</li>'
+          );
+        }).join('');
+      }
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value.trim();
+        renderNotices();
+      });
+
+      document.getElementById('modal-close-x').addEventListener('click', closeModal);
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      renderCategories();
+      renderNotices();
+      renderActivities();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://temple-site-eight.vercel.app/sitemap.xml
