@@ -6,240 +6,21 @@
   <title>最新活動｜玉聖府</title>
   <meta name="description" content="彰化縣鹿港鎮玉聖府最新活動圖文說明。" />
   <link rel="icon" href="./images/logo3.png" type="image/png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- 載入廣泛支援 Unicode 符號的 Noto Sans Symbols 與 Noto Sans Symbols 2，確保各式特殊符號完整顯示 -->
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&family=Noto+Sans+Symbols:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap"
     rel="stylesheet"
   />
-
+  <!-- 全站共用樣式與共用元件（字體大小、導覽列、頁尾集中在此兩個檔案） -->
+  <link rel="stylesheet" href="./common.css" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#1C1A17',
-            paper: '#F3ECDD',
-            cinnabar: '#B3361E',
-            gold: '#B08D3F',
-            jade: '#46594A',
-            smoke: '#8C8576'
-          },
-          fontFamily: {
-            display: [
-              'LXGWWenKaiMonoTC',
-              '"Noto Serif TC"',
-              '"Noto Sans Symbols 2"',
-              '"Noto Sans Symbols"',
-              '"Apple Color Emoji"',
-              '"Segoe UI Emoji"',
-              '"Segoe UI Symbol"',
-              '"Noto Color Emoji"',
-              'serif'
-            ],
-            body: [
-              'LXGWWenKaiMonoTC',
-              '"Noto Sans TC"',
-              '"Noto Sans Symbols 2"',
-              '"Noto Sans Symbols"',
-              '"Apple Color Emoji"',
-              '"Segoe UI Emoji"',
-              '"Segoe UI Symbol"',
-              '"Noto Color Emoji"',
-              'sans-serif'
-            ]
-          },
-          letterSpacing: {
-            wider2: '0.25em'
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-    html[data-font-size="lg"] { font-size: 18px; }
-    html[data-font-size="xl"] { font-size: 20px; }
-
-    @font-face {
-      font-family: 'LXGWWenKaiMonoTC';
-      src: url('./fonts/LXGWWenKaiMonoTC-Light.ttf') format('truetype');
-      font-weight: 300;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'LXGWWenKaiMonoTC';
-      src: url('./fonts/LXGWWenKaiMonoTC-Regular.ttf') format('truetype');
-      font-weight: 400;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'LXGWWenKaiMonoTC';
-      src: url('./fonts/LXGWWenKaiMonoTC-Bold.ttf') format('truetype');
-      font-weight: 700;
-      font-display: swap;
-    }
-
-    .body-background {
-      position: fixed;
-      width: 100%;
-      left: 0;
-      top: 0;
-      height: 100%;
-      background-color: #F3ECDD;
-      background-image: url('./images/cloud-bg.png');
-      background-position: 50% 50%;
-      background-repeat: no-repeat;
-      background-size: contain;
-      z-index: -1;
-    }
-
-    /* 完整支援所有 Unicode 符號、罕見字、多國語言與彩色 Emoji 的字體回退鏈 */
-    .unicode-rich-text {
-      font-family:
-        'LXGWWenKaiMonoTC',
-        'Noto Sans TC',
-        'Noto Sans Symbols 2',
-        'Noto Sans Symbols',
-        'Apple Color Emoji',
-        'Segoe UI Emoji',
-        'Segoe UI Symbol',
-        'Noto Color Emoji',
-        'Twemoji Mozilla',
-        'Android Emoji',
-        system-ui,
-        sans-serif;
-      font-variant-emoji: unicode;
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid #B08D3F;
-      outline-offset: 3px;
-    }
-  </style>
+  <script src="./common.js"></script>
 </head>
 <body class="bg-paper text-ink font-body antialiased" data-page="announcements">
-  <div class="body-background" aria-hidden="true"></div>
   <div class="flex min-h-screen flex-col">
-    <!-- 共用導覽列（各獨立頁面皆使用相對路徑互轉，完全相容 GitHub Pages） -->
-    <header class="sticky top-0 z-50 border-b border-gold/20 bg-ink/95 backdrop-blur">
-      <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 md:py-6" aria-label="主導覽列">
-        <a href="./index.html" class="flex shrink-0 items-center gap-3 font-display text-xl font-bold tracking-wider2 text-paper">
-          <img
-            src="./images/logo3.png"
-            alt="玉聖府"
-            class="h-11 w-auto object-contain md:h-12"
-            onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
-          />
-          <span class="hidden text-gold">玉聖府</span>
-        </a>
-
-        <!-- 桌機版導覽連結 -->
-        <ul class="hidden items-center gap-6 font-body text-base tracking-wide lg:gap-8 lg:text-lg md:flex">
-          <li>
-            <a href="./index.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">首頁</a>
-          </li>
-          <li>
-            <a href="./announcements.html" class="whitespace-nowrap py-2 transition-colors border-b-2 border-gold font-bold text-gold" aria-current="page">最新活動</a>
-          </li>
-          <li class="relative" id="public-dropdown-wrapper">
-            <button
-              type="button"
-              id="public-dropdown-btn"
-              class="inline-flex items-center gap-1.5 whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold"
-              aria-expanded="false"
-              aria-haspopup="true"
-              aria-controls="public-dropdown-menu"
-            >
-              <span>公開資訊</span>
-              <svg id="public-dropdown-arrow" class="h-4 w-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-              </svg>
-            </button>
-            <div id="public-dropdown-menu" class="absolute left-0 top-full hidden pt-2">
-              <ul class="min-w-[11rem] rounded-sm border border-gold/25 bg-ink/95 py-2 shadow-xl">
-                <li>
-                  <a href="./consultation.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors text-paper/85 hover:bg-gold/10 hover:text-gold">問事時間</a>
-                </li>
-                <li>
-                  <a href="./worship-hours.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors text-paper/85 hover:bg-gold/10 hover:text-gold">參拜時間</a>
-                </li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <a href="./livestream-prize.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">直播領獎教學</a>
-          </li>
-          <li>
-            <a href="./index.html#transit" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">交通資訊</a>
-          </li>
-        </ul>
-
-        <!-- 右側：字級切換 + 手機版漢堡鈕 -->
-        <div class="flex items-center gap-3">
-          <div class="hidden items-center rounded-sm border border-gold/30 p-0.5 text-xs sm:flex" role="group" aria-label="字體大小切換">
-            <button type="button" data-font-btn="base" class="rounded-sm px-2 py-1 text-paper/80 transition-colors hover:text-gold">標準</button>
-            <button type="button" data-font-btn="lg" class="rounded-sm px-2 py-1 text-paper/80 transition-colors hover:text-gold">放大</button>
-            <button type="button" data-font-btn="xl" class="rounded-sm px-2 py-1 text-paper/80 transition-colors hover:text-gold">特大</button>
-          </div>
-
-          <button
-            type="button"
-            id="mobile-menu-btn"
-            class="rounded-sm p-2 text-paper md:hidden"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            aria-label="切換導覽選單"
-          >
-            <svg id="mobile-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M3 6h18M3 12h18M3 18h18" />
-            </svg>
-            <svg id="mobile-icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M6 6l12 12M18 6l-12 12" />
-            </svg>
-          </button>
-        </div>
-      </nav>
-
-      <!-- 手機版展開選單 -->
-      <div id="mobile-menu" class="hidden border-t border-gold/20 bg-ink px-6 py-4 md:hidden">
-        <ul class="flex flex-col gap-1 font-body text-base">
-          <li><a href="./index.html" class="block py-2.5 text-paper/85 hover:text-gold">首頁</a></li>
-          <li><a href="./announcements.html" class="block py-2.5 font-bold text-gold" aria-current="page">最新活動</a></li>
-          <li class="pt-2">
-            <p class="py-1 text-xs font-bold tracking-wider2 text-gold">公開資訊</p>
-            <ul class="ml-3 border-l border-gold/25 pl-4">
-              <li><a href="./consultation.html" class="block py-2 text-paper/85 hover:text-gold">問事時間</a></li>
-              <li><a href="./worship-hours.html" class="block py-2 text-paper/85 hover:text-gold">參拜時間</a></li>
-            </ul>
-          </li>
-          <li><a href="./livestream-prize.html" class="block py-2.5 text-paper/85 hover:text-gold">直播領獎教學</a></li>
-          <li><a href="./index.html#transit" class="block py-2.5 text-paper/85 hover:text-gold">交通資訊</a></li>
-        </ul>
-
-        <div class="mt-4 flex items-center gap-2 border-t border-gold/15 pt-4 text-xs text-paper/70">
-          <span>字體大小：</span>
-          <button type="button" data-font-btn="base" class="rounded-sm border border-gold/30 px-2.5 py-1">標準</button>
-          <button type="button" data-font-btn="lg" class="rounded-sm border border-gold/30 px-2.5 py-1">放大</button>
-          <button type="button" data-font-btn="xl" class="rounded-sm border border-gold/30 px-2.5 py-1">特大</button>
-        </div>
-      </div>
-    </header>
+    <!-- 全站共用導覽列（由 common.js 自動產生） -->
+    <div id="site-header"></div>
 
     <!-- 主內容區：僅保留「最新活動」文字與圖片展示區塊 -->
     <main class="flex-1 bg-paper/85 px-6 py-12 backdrop-blur-[2px] md:py-16">
@@ -281,164 +62,15 @@
       </div>
     </div>
 
-    <!-- 共用頁尾 -->
-    <footer class="border-t border-gold/15 bg-ink px-6 py-12 text-center text-paper/60">
-      <div class="mx-auto max-w-5xl">
-        <p class="font-display text-lg font-bold tracking-wider2 text-gold">玉聖府</p>
-        <p class="mt-2 font-body text-xs tracking-wide text-paper/70">
-          彰化縣鹿港鎮頂番里鹿和路四段423巷58弄48號 ｜
-          <a href="tel:04-7719238" class="transition-colors hover:text-gold">04-7719238</a>
-        </p>
-
-        <nav class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-body text-xs text-paper/75" aria-label="頁尾快速連結">
-          <a href="./index.html" class="transition-colors hover:text-gold">首頁</a>
-          <a href="./announcements.html" class="transition-colors hover:text-gold">最新活動</a>
-          <a href="./consultation.html" class="transition-colors hover:text-gold">公開資訊：問事時間</a>
-          <a href="./worship-hours.html" class="transition-colors hover:text-gold">公開資訊：參拜時間</a>
-          <a href="./livestream-prize.html" class="transition-colors hover:text-gold">直播領獎教學</a>
-        </nav>
-
-        <div class="mt-4 flex flex-wrap justify-center gap-3 text-xs">
-          <a href="https://www.facebook.com/yusheng.family" target="_blank" rel="noopener noreferrer" class="rounded-sm border border-gold/25 px-3 py-1 text-gold/90 transition-colors hover:border-gold hover:bg-gold/10">
-            Facebook 官方粉絲專頁 ↗
-          </a>
-          <a href="https://www.facebook.com/groups/766171623505265" target="_blank" rel="noopener noreferrer" class="rounded-sm border border-gold/25 px-3 py-1 text-gold/90 transition-colors hover:border-gold hover:bg-gold/10">
-            Facebook 官方社團 ↗
-          </a>
-        </div>
-
-        <p class="mt-6 font-body text-xs text-paper/45">© <span id="copyright-year">2026</span> 玉聖府 All Rights Reserved.</p>
-      </div>
-    </footer>
+    <!-- 全站共用頁尾（由 common.js 自動產生） -->
+    <div id="site-footer"></div>
   </div>
 
-  <!-- 共用互動腳本：導覽列下拉、手機版選單、字級跨頁記憶 -->
-  <script>
-    (function () {
-      var yearEl = document.getElementById('copyright-year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      // 桌機版「公開資訊」下拉選單
-      var dropWrapper = document.getElementById('public-dropdown-wrapper');
-      var dropBtn = document.getElementById('public-dropdown-btn');
-      var dropMenu = document.getElementById('public-dropdown-menu');
-      var dropArrow = document.getElementById('public-dropdown-arrow');
-
-      function setDropdown(open) {
-        if (!dropMenu || !dropBtn) return;
-        dropMenu.classList.toggle('hidden', !open);
-        dropBtn.setAttribute('aria-expanded', String(open));
-        if (dropArrow) dropArrow.classList.toggle('rotate-180', open);
-      }
-
-      if (dropWrapper && dropBtn && dropMenu) {
-        dropWrapper.addEventListener('mouseenter', function () { setDropdown(true); });
-        dropWrapper.addEventListener('mouseleave', function () { setDropdown(false); });
-        dropBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          setDropdown(dropMenu.classList.contains('hidden'));
-        });
-        document.addEventListener('click', function (e) {
-          if (!dropWrapper.contains(e.target)) setDropdown(false);
-        });
-      }
-
-      // 手機版選單切換
-      var mobileBtn = document.getElementById('mobile-menu-btn');
-      var mobileMenu = document.getElementById('mobile-menu');
-      var iconOpen = document.getElementById('mobile-icon-open');
-      var iconClose = document.getElementById('mobile-icon-close');
-
-      function setMobileMenu(open) {
-        if (!mobileMenu || !mobileBtn) return;
-        mobileMenu.classList.toggle('hidden', !open);
-        mobileBtn.setAttribute('aria-expanded', String(open));
-        if (iconOpen) iconOpen.classList.toggle('hidden', open);
-        if (iconClose) iconClose.classList.toggle('hidden', !open);
-      }
-
-      if (mobileBtn && mobileMenu) {
-        mobileBtn.addEventListener('click', function () {
-          setMobileMenu(mobileMenu.classList.contains('hidden'));
-        });
-      }
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          setDropdown(false);
-          setMobileMenu(false);
-        }
-      });
-
-      // 字體大小跨頁記憶（使用 localStorage）
-      var fontBtns = document.querySelectorAll('[data-font-btn]');
-      function applyFontSize(size) {
-        if (size === 'lg' || size === 'xl') {
-          document.documentElement.setAttribute('data-font-size', size);
-        } else {
-          document.documentElement.removeAttribute('data-font-size');
-          size = 'base';
-        }
-        try { localStorage.setItem('yushengfu_font_size', size); } catch (e) {}
-        fontBtns.forEach(function (btn) {
-          var active = btn.getAttribute('data-font-btn') === size;
-          btn.classList.toggle('bg-gold', active);
-          btn.classList.toggle('text-ink', active);
-          btn.classList.toggle('font-bold', active);
-        });
-      }
-
-      var savedSize = 'base';
-      try { savedSize = localStorage.getItem('yushengfu_font_size') || 'base'; } catch (e) {}
-      applyFontSize(savedSize);
-
-      fontBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          applyFontSize(btn.getAttribute('data-font-btn'));
-        });
-      });
-    })();
-  </script>
-
-  <!-- 自動讀取 ./activities.txt 並渲染最新活動（支援直接貼上文字、Unicode/Emoji、自動超連結、圖片與多則分隔） -->
+  <!-- 最新活動讀取 ./activities.txt 並渲染（共用燈箱與網址自動超連結由 common.js 提供） -->
   <script>
     (function () {
       var DATA_FILE = './activities.txt';
-
       var feed = document.getElementById('activity-feed');
-      var lightbox = document.getElementById('image-lightbox');
-      var lightboxImg = document.getElementById('lightbox-img');
-      var lightboxCaption = document.getElementById('lightbox-caption');
-      var lightboxClose = document.getElementById('lightbox-close');
-
-      function openLightbox(src, alt, caption) {
-        lightboxImg.src = src;
-        lightboxImg.alt = alt || '';
-        lightboxCaption.textContent = caption || '';
-        lightboxCaption.classList.toggle('hidden', !caption);
-        lightbox.classList.remove('hidden');
-        lightbox.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeLightbox() {
-        lightbox.classList.add('hidden');
-        lightbox.classList.remove('flex');
-        lightboxImg.src = '';
-        document.body.style.overflow = '';
-      }
-
-      if (lightboxClose && lightbox) {
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', function (e) {
-          if (e.target === lightbox) closeLightbox();
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
-            closeLightbox();
-          }
-        });
-      }
 
       function createPlaceholder(captionText) {
         var box = document.createElement('div');
@@ -457,90 +89,9 @@
         return box;
       }
 
-      /**
-       * 安全地將文字中的網址轉為超連結（不採用 innerHTML，完整防止 XSS 並保留所有 Unicode 符號、Emoji 與換行）
-       * 支援：
-       *   1. 自訂文字超連結：[顯示文字](https://...)
-       *   2. 純網址自動超連結：https://... 或 http://...
-       */
-      function appendRichTextWithLinks(container, rawText) {
-        if (!rawText) return;
-        var text = String(rawText);
-        var tokenRegex = /\[([^\]\n]+)\]\((https?:\/\/[^\s()<>]+)\)|(https?:\/\/[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+)/g;
-        var lastIndex = 0;
-        var match;
-
-        function createLinkNode(url, label) {
-          var a = document.createElement('a');
-          a.href = url;
-          a.textContent = label;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.className = 'text-cinnabar underline decoration-gold/80 underline-offset-4 transition-colors hover:text-gold break-all';
-          return a;
-        }
-
-        function trimTrailingPunctuation(url) {
-          var trailing = '';
-          while (url.length > 0) {
-            var lastChar = url.charAt(url.length - 1);
-            if (/[.,;:!?\]}>]/.test(lastChar)) {
-              trailing = lastChar + trailing;
-              url = url.slice(0, -1);
-            } else if (lastChar === ')') {
-              var openCount = (url.match(/\(/g) || []).length;
-              var closeCount = (url.match(/\)/g) || []).length;
-              if (closeCount > openCount) {
-                trailing = ')' + trailing;
-                url = url.slice(0, -1);
-              } else {
-                break;
-              }
-            } else {
-              break;
-            }
-          }
-          return { url: url, trailing: trailing };
-        }
-
-        while ((match = tokenRegex.exec(text)) !== null) {
-          if (match.index > lastIndex) {
-            container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
-          }
-
-          if (match[1] && match[2]) {
-            container.appendChild(createLinkNode(match[2], match[1]));
-          } else if (match[3]) {
-            var trimmed = trimTrailingPunctuation(match[3]);
-            if (trimmed.url) {
-              container.appendChild(createLinkNode(trimmed.url, trimmed.url));
-            }
-            if (trimmed.trailing) {
-              container.appendChild(document.createTextNode(trimmed.trailing));
-            }
-          }
-
-          lastIndex = tokenRegex.lastIndex;
-        }
-
-        if (lastIndex < text.length) {
-          container.appendChild(document.createTextNode(text.slice(lastIndex)));
-        }
-      }
-
-      /**
-       * 解析 activities.txt 純文字內容：
-       * - 多則活動以獨立一行的「===新活動===」分隔
-       * - 選填前綴（不寫也可以直接貼整篇貼文）：
-       *     標題：活動標題
-       *     日期：活動日期
-       *     圖片：檔名.jpg 或 ./images/檔名.jpg 或 https://...（可用 | 接圖片說明）
-       * - 其他所有文字原樣保留（包含 #標籤、換行、Unicode 符號、Emoji、網址）
-       */
       function parseActivitiesText(rawContent) {
         if (!rawContent) return [];
 
-        // 移除 Windows 記事本自動加入的 UTF-8 BOM 並統一換行符號
         var normalized = String(rawContent)
           .replace(/^\uFEFF/, '')
           .replace(/\r\n/g, '\n')
@@ -553,12 +104,7 @@
           if (!block.trim()) return;
 
           var lines = block.split('\n');
-          var item = {
-            title: '',
-            date: '',
-            textLines: [],
-            images: []
-          };
+          var item = { title: '', date: '', textLines: [], images: [] };
 
           lines.forEach(function (line) {
             var titleMatch = line.match(/^[ \t]*標題[：:][ \t]*(.*)$/);
@@ -574,11 +120,7 @@
               if (!rawImgVal) return;
 
               if (rawImgVal.indexOf('【待填') === 0) {
-                item.images.push({
-                  src: '',
-                  alt: item.title || '活動圖片預留位置',
-                  caption: rawImgVal
-                });
+                item.images.push({ src: '', alt: item.title || '活動圖片預留位置', caption: rawImgVal });
                 return;
               }
 
@@ -602,33 +144,19 @@
                 ) {
                   resolvedPath = './images/' + rawPath;
                 }
-                item.images.push({
-                  src: resolvedPath,
-                  alt: caption || item.title || '活動圖片',
-                  caption: caption
-                });
+                item.images.push({ src: resolvedPath, alt: caption || item.title || '活動圖片', caption: caption });
               }
             } else {
               item.textLines.push(line);
             }
           });
 
-          // 移除前後多餘空行，保留內文段落間的空行
-          while (item.textLines.length > 0 && item.textLines[0].trim() === '') {
-            item.textLines.shift();
-          }
-          while (item.textLines.length > 0 && item.textLines[item.textLines.length - 1].trim() === '') {
-            item.textLines.pop();
-          }
+          while (item.textLines.length > 0 && item.textLines[0].trim() === '') item.textLines.shift();
+          while (item.textLines.length > 0 && item.textLines[item.textLines.length - 1].trim() === '') item.textLines.pop();
 
           var bodyText = item.textLines.join('\n');
           if (item.title || item.date || bodyText || item.images.length > 0) {
-            items.push({
-              title: item.title,
-              date: item.date,
-              text: bodyText,
-              images: item.images
-            });
+            items.push({ title: item.title, date: item.date, text: bodyText, images: item.images });
           }
         });
 
@@ -636,6 +164,7 @@
       }
 
       function renderActivities(items) {
+        var common = window.YushengfuCommon;
         feed.innerHTML = '';
 
         if (!items || items.length === 0) {
@@ -677,7 +206,7 @@
           if (item.text) {
             var textEl = document.createElement('div');
             textEl.className = (hasHeader ? 'mt-5 ' : '') + 'unicode-rich-text text-sm leading-loose text-ink/90 sm:text-base';
-            appendRichTextWithLinks(textEl, item.text);
+            common.appendRichTextWithLinks(textEl, item.text);
             card.appendChild(textEl);
           }
 
@@ -712,7 +241,7 @@
                 });
 
                 btn.addEventListener('click', function () {
-                  openLightbox(imgItem.src, imgItem.alt, imgItem.caption);
+                  common.openLightbox(imgItem.src, imgItem.alt, imgItem.caption);
                 });
 
                 btn.appendChild(img);
@@ -721,7 +250,7 @@
                 if (imgItem.caption) {
                   var cap = document.createElement('figcaption');
                   cap.className = 'unicode-rich-text border-t border-gold/15 bg-white/80 px-4 py-2.5 text-xs leading-relaxed text-smoke';
-                  appendRichTextWithLinks(cap, imgItem.caption);
+                  common.appendRichTextWithLinks(cap, imgItem.caption);
                   fig.appendChild(cap);
                 }
               } else {
@@ -796,7 +325,7 @@
         feed.appendChild(box);
       }
 
-      function loadActivities() {
+      function init() {
         renderLoading();
         var cacheBuster = '?t=' + Date.now();
         fetch(DATA_FILE + cacheBuster, { cache: 'no-store' })
@@ -812,7 +341,11 @@
           });
       }
 
-      loadActivities();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>

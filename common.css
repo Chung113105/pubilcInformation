@@ -1,0 +1,112 @@
+/* ==========================================================================
+   玉聖府全站共用樣式表（common.css）
+   修改此檔案即可同步套用至全站 5 個頁面（index / announcements / consultation / worship-hours / livestream-prize）
+   ========================================================================== */
+
+/* 1. 響應式根字體級距（控制全站文字基準大小）
+   - 手機版（< 768px）：預設標準 20px、放大 22px、特大 24px
+   - 平板與電腦版（>= 768px）：預設標準 16px、放大 18px、特大 20px */
+html {
+  scroll-behavior: smooth;
+  font-size: 20px;
+}
+html[data-font-size="lg"] { font-size: 22px; }
+html[data-font-size="xl"] { font-size: 24px; }
+
+@media (min-width: 768px) {
+  html { font-size: 16px; }
+  html[data-font-size="lg"] { font-size: 18px; }
+  html[data-font-size="xl"] { font-size: 20px; }
+}
+
+/* 2. 本地字體定義（LXGWWenKaiMonoTC） */
+@font-face {
+  font-family: 'LXGWWenKaiMonoTC';
+  src: url('./fonts/LXGWWenKaiMonoTC-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LXGWWenKaiMonoTC';
+  src: url('./fonts/LXGWWenKaiMonoTC-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LXGWWenKaiMonoTC';
+  src: url('./fonts/LXGWWenKaiMonoTC-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* 3. 全站固定雲紋背景 */
+.body-background {
+  position: fixed;
+  width: 100%;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background-color: #F3ECDD;
+  background-image: url('./images/cloud-bg.png');
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: -1;
+}
+
+/* 4. Unicode 符號與彩色 Emoji 完整回退鏈 */
+.unicode-rich-text {
+  font-family:
+    'LXGWWenKaiMonoTC',
+    'Noto Sans TC',
+    'Noto Sans Symbols 2',
+    'Noto Sans Symbols',
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol',
+    'Noto Color Emoji',
+    'Twemoji Mozilla',
+    'Android Emoji',
+    system-ui,
+    sans-serif;
+  font-variant-emoji: unicode;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* 5. 香煙金線分隔動畫 */
+.incense-divider {
+  display: block;
+  width: 100%;
+  height: 88px;
+  overflow: visible;
+}
+.incense-path {
+  fill: none;
+  stroke: #B08D3F;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.incense-path.is-visible {
+  stroke-dashoffset: 0;
+}
+
+/* 6. 無障礙動態減弱與鍵盤焦點外框 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .incense-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #B08D3F;
+  outline-offset: 3px;
+}
