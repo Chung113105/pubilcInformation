@@ -249,7 +249,7 @@
           <div class="mt-4 h-px w-16 bg-gold"></div>
         </div>
 
-        <!-- 活動圖文列表容器（由下方 LATEST_ACTIVITIES 陣列自動渲染） -->
+        <!-- 活動圖文列表容器（自動讀取同層的 ./activities.txt 內容並渲染） -->
         <div id="activity-feed" class="space-y-10"></div>
       </div>
     </main>
@@ -400,55 +400,10 @@
     })();
   </script>
 
-  <!-- 最新活動圖文資料與渲染腳本（新增／修改活動只需編輯下方 LATEST_ACTIVITIES 陣列） -->
+  <!-- 自動讀取 ./activities.txt 並渲染最新活動（支援直接貼上文字、Unicode/Emoji、自動超連結、圖片與多則分隔） -->
   <script>
     (function () {
-      /**
-       * 編輯說明：
-       * 1. title  ：活動標題（完整支援所有 Unicode 符號與 Emoji）
-       * 2. date   ：活動日期或時間標籤（選填，留空 '' 則不顯示）
-       * 3. text   ：活動說明文字（使用反引號 `...` 可直接換行，完整保留空白、換行、Unicode 符號與 Emoji）
-       * 4. images ：活動圖片陣列（可放 0 張、1 張或多張；每張包含 src、alt、caption）
-       *             將圖片放到 ./images/ 資料夾後，將 src 填入例如 './images/event-1.jpg' 即可顯示。
-       */
-      var LATEST_ACTIVITIES = [
-        {
-          title: '🏮【待填：最新活動標題範例】✨',
-          date: '📅【待填：活動日期／時間】',
-          text: `🙏 歡迎十方善信大德蒞臨共襄盛舉！
-
-❖ 活動內容：【待填：請直接貼上活動說明文字，完整支援換行、全部 Unicode 符號與 Emoji】
-📍 活動地點：彰化縣鹿港鎮頂番里鹿和路四段423巷58弄48號（玉聖府）
-📞 洽詢電話：04-7719238
-
-★ 符號與 Emoji 顯示測試列（確認正常後可刪除）：
-① ② ③ ➤ ✓ ✦ ❖ ※ ☀︎ ☯️ 🏮 🙏 🌸 🎉 📣 🔥 🧧 🕊️ ❤️‍🔥 👨‍👩‍👧‍👦 🇹🇼`,
-          images: [
-            {
-              src: '',
-              alt: '活動海報預留位置',
-              caption: '【待填：將圖片放入 ./images/ 資料夾後，於上方 src 填入例如 ./images/activity-1.jpg 即可顯示，並支援點擊放大檢視】'
-            }
-          ]
-        },
-        {
-          title: '📣【待填：第二則活動標題（多圖排版範例）】',
-          date: '📅【待填：活動日期】',
-          text: `【待填：可自由增減活動卡片數量；若該活動不需要圖片，將下方 images 設為 [] 即可只顯示純文字區塊。】`,
-          images: [
-            {
-              src: '',
-              alt: '活動照片 1 預留位置',
-              caption: '【待填：圖片 1 說明（src 填入圖片路徑後自動顯示）】'
-            },
-            {
-              src: '',
-              alt: '活動照片 2 預留位置',
-              caption: '【待填：圖片 2 說明（可放多張圖片，自動排版）】'
-            }
-          ]
-        }
-      ];
+      var DATA_FILE = './activities.txt';
 
       var feed = document.getElementById('activity-feed');
       var lightbox = document.getElementById('image-lightbox');
@@ -495,21 +450,210 @@
 
         var msg = document.createElement('p');
         msg.className = 'unicode-rich-text mt-2 max-w-md text-xs leading-relaxed text-smoke sm:text-sm';
-        msg.textContent = captionText || '【待填：請於下方程式碼填入圖片路徑】';
+        msg.textContent = captionText || '【待填：請於 activities.txt 填入圖片檔名或網址】';
 
         box.appendChild(icon);
         box.appendChild(msg);
         return box;
       }
 
-      function renderActivities() {
+      /**
+       * 安全地將文字中的網址轉為超連結（不採用 innerHTML，完整防止 XSS 並保留所有 Unicode 符號、Emoji 與換行）
+       * 支援：
+       *   1. 自訂文字超連結：[顯示文字](https://...)
+       *   2. 純網址自動超連結：https://... 或 http://...
+       */
+      function appendRichTextWithLinks(container, rawText) {
+        if (!rawText) return;
+        var text = String(rawText);
+        var tokenRegex = /\[([^\]\n]+)\]\((https?:\/\/[^\s()<>]+)\)|(https?:\/\/[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+)/g;
+        var lastIndex = 0;
+        var match;
+
+        function createLinkNode(url, label) {
+          var a = document.createElement('a');
+          a.href = url;
+          a.textContent = label;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'text-cinnabar underline decoration-gold/80 underline-offset-4 transition-colors hover:text-gold break-all';
+          return a;
+        }
+
+        function trimTrailingPunctuation(url) {
+          var trailing = '';
+          while (url.length > 0) {
+            var lastChar = url.charAt(url.length - 1);
+            if (/[.,;:!?\]}>]/.test(lastChar)) {
+              trailing = lastChar + trailing;
+              url = url.slice(0, -1);
+            } else if (lastChar === ')') {
+              var openCount = (url.match(/\(/g) || []).length;
+              var closeCount = (url.match(/\)/g) || []).length;
+              if (closeCount > openCount) {
+                trailing = ')' + trailing;
+                url = url.slice(0, -1);
+              } else {
+                break;
+              }
+            } else {
+              break;
+            }
+          }
+          return { url: url, trailing: trailing };
+        }
+
+        while ((match = tokenRegex.exec(text)) !== null) {
+          if (match.index > lastIndex) {
+            container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+          }
+
+          if (match[1] && match[2]) {
+            container.appendChild(createLinkNode(match[2], match[1]));
+          } else if (match[3]) {
+            var trimmed = trimTrailingPunctuation(match[3]);
+            if (trimmed.url) {
+              container.appendChild(createLinkNode(trimmed.url, trimmed.url));
+            }
+            if (trimmed.trailing) {
+              container.appendChild(document.createTextNode(trimmed.trailing));
+            }
+          }
+
+          lastIndex = tokenRegex.lastIndex;
+        }
+
+        if (lastIndex < text.length) {
+          container.appendChild(document.createTextNode(text.slice(lastIndex)));
+        }
+      }
+
+      /**
+       * 解析 activities.txt 純文字內容：
+       * - 多則活動以獨立一行的「===新活動===」分隔
+       * - 選填前綴（不寫也可以直接貼整篇貼文）：
+       *     標題：活動標題
+       *     日期：活動日期
+       *     圖片：檔名.jpg 或 ./images/檔名.jpg 或 https://...（可用 | 接圖片說明）
+       * - 其他所有文字原樣保留（包含 #標籤、換行、Unicode 符號、Emoji、網址）
+       */
+      function parseActivitiesText(rawContent) {
+        if (!rawContent) return [];
+
+        // 移除 Windows 記事本自動加入的 UTF-8 BOM 並統一換行符號
+        var normalized = String(rawContent)
+          .replace(/^\uFEFF/, '')
+          .replace(/\r\n/g, '\n')
+          .replace(/\r/g, '\n');
+
+        var blocks = normalized.split(/^[ \t]*===新活動===[ \t]*$/m);
+        var items = [];
+
+        blocks.forEach(function (block) {
+          if (!block.trim()) return;
+
+          var lines = block.split('\n');
+          var item = {
+            title: '',
+            date: '',
+            textLines: [],
+            images: []
+          };
+
+          lines.forEach(function (line) {
+            var titleMatch = line.match(/^[ \t]*標題[：:][ \t]*(.*)$/);
+            var dateMatch = line.match(/^[ \t]*日期[：:][ \t]*(.*)$/);
+            var imgMatch = line.match(/^[ \t]*圖片[：:][ \t]*(.*)$/);
+
+            if (titleMatch && !item.title) {
+              item.title = titleMatch[1].trim();
+            } else if (dateMatch && !item.date) {
+              item.date = dateMatch[1].trim();
+            } else if (imgMatch) {
+              var rawImgVal = imgMatch[1].trim();
+              if (!rawImgVal) return;
+
+              if (rawImgVal.indexOf('【待填') === 0) {
+                item.images.push({
+                  src: '',
+                  alt: item.title || '活動圖片預留位置',
+                  caption: rawImgVal
+                });
+                return;
+              }
+
+              var sepIdx = rawImgVal.search(/[|｜]/);
+              var rawPath = sepIdx !== -1 ? rawImgVal.slice(0, sepIdx).trim() : rawImgVal;
+              var caption = sepIdx !== -1 ? rawImgVal.slice(sepIdx + 1).trim() : '';
+
+              if (!rawPath) {
+                item.images.push({
+                  src: '',
+                  alt: item.title || '活動圖片預留位置',
+                  caption: caption || '【待填：請於 activities.txt 填入圖片檔名或網址】'
+                });
+              } else {
+                var resolvedPath = rawPath;
+                if (
+                  !/^https?:\/\//i.test(rawPath) &&
+                  rawPath.indexOf('./') !== 0 &&
+                  rawPath.indexOf('../') !== 0 &&
+                  rawPath.indexOf('/') !== 0
+                ) {
+                  resolvedPath = './images/' + rawPath;
+                }
+                item.images.push({
+                  src: resolvedPath,
+                  alt: caption || item.title || '活動圖片',
+                  caption: caption
+                });
+              }
+            } else {
+              item.textLines.push(line);
+            }
+          });
+
+          // 移除前後多餘空行，保留內文段落間的空行
+          while (item.textLines.length > 0 && item.textLines[0].trim() === '') {
+            item.textLines.shift();
+          }
+          while (item.textLines.length > 0 && item.textLines[item.textLines.length - 1].trim() === '') {
+            item.textLines.pop();
+          }
+
+          var bodyText = item.textLines.join('\n');
+          if (item.title || item.date || bodyText || item.images.length > 0) {
+            items.push({
+              title: item.title,
+              date: item.date,
+              text: bodyText,
+              images: item.images
+            });
+          }
+        });
+
+        return items;
+      }
+
+      function renderActivities(items) {
         feed.innerHTML = '';
 
-        LATEST_ACTIVITIES.forEach(function (item) {
+        if (!items || items.length === 0) {
+          var emptyBox = document.createElement('div');
+          emptyBox.className = 'rounded-sm border border-gold/30 bg-white/90 p-8 text-center shadow-sm';
+          emptyBox.innerHTML =
+            '<p class="font-display text-xl font-bold text-ink">目前尚無最新活動資訊</p>' +
+            '<p class="mt-3 font-body text-sm leading-relaxed text-smoke">歡迎追蹤玉聖府官方 Facebook 粉絲專頁，或致電 <a href="tel:04-7719238" class="font-bold text-cinnabar hover:underline">04-7719238</a> 洽詢。</p>';
+          feed.appendChild(emptyBox);
+          return;
+        }
+
+        items.forEach(function (item) {
           var card = document.createElement('article');
           card.className = 'rounded-sm border border-gold/30 bg-white/90 p-6 shadow-sm sm:p-8';
 
-          // 標題與日期區塊
+          var hasHeader = Boolean(item.date || item.title);
+
           if (item.date) {
             var dateEl = document.createElement('p');
             dateEl.className = 'unicode-rich-text text-xs font-bold tracking-wide text-cinnabar sm:text-sm';
@@ -524,19 +668,19 @@
             card.appendChild(titleEl);
           }
 
-          var divider = document.createElement('div');
-          divider.className = 'mt-4 h-px w-14 bg-gold/70';
-          card.appendChild(divider);
+          if (hasHeader) {
+            var divider = document.createElement('div');
+            divider.className = 'mt-4 h-px w-14 bg-gold/70';
+            card.appendChild(divider);
+          }
 
-          // 活動說明文字區塊（使用 textContent 完整保留所有 Unicode 符號、Emoji 與換行）
           if (item.text) {
             var textEl = document.createElement('div');
-            textEl.className = 'unicode-rich-text mt-5 text-sm leading-loose text-ink/90 sm:text-base';
-            textEl.textContent = item.text;
+            textEl.className = (hasHeader ? 'mt-5 ' : '') + 'unicode-rich-text text-sm leading-loose text-ink/90 sm:text-base';
+            appendRichTextWithLinks(textEl, item.text);
             card.appendChild(textEl);
           }
 
-          // 活動圖片區塊（支援 0 張、1 張或多張）
           if (Array.isArray(item.images) && item.images.length > 0) {
             var gallery = document.createElement('div');
             gallery.className = item.images.length === 1
@@ -563,7 +707,8 @@
 
                 img.addEventListener('error', function () {
                   fig.innerHTML = '';
-                  fig.appendChild(createPlaceholder('找不到圖片檔案（' + imgItem.src + '），請確認圖片已放入對應資料夾。'));
+                  fig.className = '';
+                  fig.appendChild(createPlaceholder('找不到圖片檔案（' + imgItem.src + '），請確認圖片已放入 ./images/ 資料夾。'));
                 });
 
                 btn.addEventListener('click', function () {
@@ -576,7 +721,7 @@
                 if (imgItem.caption) {
                   var cap = document.createElement('figcaption');
                   cap.className = 'unicode-rich-text border-t border-gold/15 bg-white/80 px-4 py-2.5 text-xs leading-relaxed text-smoke';
-                  cap.textContent = imgItem.caption;
+                  appendRichTextWithLinks(cap, imgItem.caption);
                   fig.appendChild(cap);
                 }
               } else {
@@ -594,7 +739,80 @@
         });
       }
 
-      renderActivities();
+      function renderLoading() {
+        feed.innerHTML =
+          '<div class="rounded-sm border border-gold/25 bg-white/80 p-8 text-center font-body text-sm text-smoke">' +
+          '正在載入最新活動內容...' +
+          '</div>';
+      }
+
+      function renderLoadError(isFileProtocol) {
+        feed.innerHTML = '';
+        var box = document.createElement('div');
+        box.className = 'rounded-sm border border-gold/40 bg-white/90 p-6 shadow-sm sm:p-8';
+
+        var heading = document.createElement('h2');
+        heading.className = 'font-display text-xl font-bold text-cinnabar';
+        heading.textContent = isFileProtocol
+          ? '本機直接雙擊開啟提示（上傳 GitHub Pages 後會自動顯示）'
+          : '目前無法讀取活動文字檔（activities.txt）';
+
+        var desc = document.createElement('p');
+        desc.className = 'mt-3 font-body text-sm leading-loose text-ink/85';
+        desc.textContent = isFileProtocol
+          ? '基於瀏覽器安全規範，直接於電腦雙擊開啟網頁（file://）會阻擋自動讀取外部文字檔。檔案上傳至 GitHub Pages 後即會自動載入同層的 activities.txt；若您現在想在本機電腦預覽效果，可點下方按鈕手動選擇您的 activities.txt 檔案：'
+          : '請確認 activities.txt 已與 announcements.html 放在同一個根目錄中，或稍後重新整理頁面。';
+
+        box.appendChild(heading);
+        box.appendChild(desc);
+
+        if (isFileProtocol) {
+          var pickerWrap = document.createElement('div');
+          pickerWrap.className = 'mt-5';
+
+          var label = document.createElement('label');
+          label.className = 'inline-block cursor-pointer rounded-sm bg-cinnabar px-5 py-2.5 font-body text-sm font-bold text-paper transition-colors hover:bg-cinnabar/85';
+          label.textContent = '選擇本機 activities.txt 立即預覽';
+
+          var input = document.createElement('input');
+          input.type = 'file';
+          input.accept = '.txt,text/plain';
+          input.className = 'sr-only';
+          input.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              renderActivities(parseActivitiesText(reader.result));
+            };
+            reader.readAsText(file, 'UTF-8');
+          });
+
+          label.appendChild(input);
+          pickerWrap.appendChild(label);
+          box.appendChild(pickerWrap);
+        }
+
+        feed.appendChild(box);
+      }
+
+      function loadActivities() {
+        renderLoading();
+        var cacheBuster = '?t=' + Date.now();
+        fetch(DATA_FILE + cacheBuster, { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+          })
+          .then(function (text) {
+            renderActivities(parseActivitiesText(text));
+          })
+          .catch(function () {
+            renderLoadError(window.location.protocol === 'file:');
+          });
+      }
+
+      loadActivities();
     })();
   </script>
 </body>
