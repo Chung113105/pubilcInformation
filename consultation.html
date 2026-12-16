@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>公開資訊：問事時間｜玉聖府</title>
-  <meta name="description" content="彰化縣鹿港鎮玉聖府公開資訊：問事時間、掛號登記流程與現場須知。" />
+  <meta name="description" content="彰化縣鹿港鎮玉聖府公開資訊：每週三晚上8:30（混元太子）、每週五晚上8:30（大聖爺）、每週六下午2:00（大聖爺）。官方LINE無法預約掛號問事，請撥打04-7719238電話預約。" />
   <link rel="icon" href="./images/logo3.png" type="image/png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&family=Noto+Sans+Symbols:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap"
     rel="stylesheet"
   />
 
@@ -28,8 +28,28 @@
             smoke: '#8C8576'
           },
           fontFamily: {
-            display: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif'],
-            body: ['LXGWWenKaiMonoTC', '"Noto Sans TC"', 'sans-serif'],
+            display: [
+              'LXGWWenKaiMonoTC',
+              '"Noto Serif TC"',
+              '"Noto Sans Symbols 2"',
+              '"Noto Sans Symbols"',
+              '"Apple Color Emoji"',
+              '"Segoe UI Emoji"',
+              '"Segoe UI Symbol"',
+              '"Noto Color Emoji"',
+              'serif'
+            ],
+            body: [
+              'LXGWWenKaiMonoTC',
+              '"Noto Sans TC"',
+              '"Noto Sans Symbols 2"',
+              '"Noto Sans Symbols"',
+              '"Apple Color Emoji"',
+              '"Segoe UI Emoji"',
+              '"Segoe UI Symbol"',
+              '"Noto Color Emoji"',
+              'sans-serif'
+            ],
             chen: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif'],
             seal: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif'],
             Bakudai: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif']
@@ -81,6 +101,21 @@
       background-repeat: no-repeat;
       background-size: contain;
       z-index: -1;
+    }
+
+    .unicode-rich-text {
+      font-family:
+        'LXGWWenKaiMonoTC',
+        'Noto Sans TC',
+        'Noto Sans Symbols 2',
+        'Noto Sans Symbols',
+        'Apple Color Emoji',
+        'Segoe UI Emoji',
+        'Segoe UI Symbol',
+        'Noto Color Emoji',
+        system-ui,
+        sans-serif;
+      font-variant-emoji: unicode;
     }
 
     .incense-divider {
@@ -137,7 +172,7 @@
             <a href="./index.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">首頁</a>
           </li>
           <li>
-            <a href="./announcements.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">廟宇公告活動</a>
+            <a href="./announcements.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">最新活動</a>
           </li>
           <li class="relative" id="public-dropdown-wrapper">
             <button
@@ -156,7 +191,7 @@
             <div id="public-dropdown-menu" class="absolute left-0 top-full hidden pt-2">
               <ul class="min-w-[11rem] rounded-sm border border-gold/25 bg-ink/95 py-2 shadow-xl">
                 <li>
-                  <a href="./consultation.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors bg-gold/15 font-bold text-gold">問事時間</a>
+                  <a href="./consultation.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors bg-gold/15 font-bold text-gold" aria-current="page">問事時間</a>
                 </li>
                 <li>
                   <a href="./worship-hours.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors text-paper/85 hover:bg-gold/10 hover:text-gold">參拜時間</a>
@@ -202,11 +237,11 @@
       <div id="mobile-menu" class="hidden border-t border-gold/20 bg-ink px-6 py-4 md:hidden">
         <ul class="flex flex-col gap-1 font-body text-base">
           <li><a href="./index.html" class="block py-2.5 text-paper/85 hover:text-gold">首頁</a></li>
-          <li><a href="./announcements.html" class="block py-2.5 text-paper/85 hover:text-gold">廟宇公告活動</a></li>
+          <li><a href="./announcements.html" class="block py-2.5 text-paper/85 hover:text-gold">最新活動</a></li>
           <li class="pt-2">
             <p class="py-1 text-xs font-bold tracking-wider2 text-gold">公開資訊</p>
             <ul class="ml-3 border-l border-gold/25 pl-4">
-              <li><a href="./consultation.html" class="block py-2 font-bold text-gold">問事時間</a></li>
+              <li><a href="./consultation.html" class="block py-2 font-bold text-gold" aria-current="page">問事時間</a></li>
               <li><a href="./worship-hours.html" class="block py-2 text-paper/85 hover:text-gold">參拜時間</a></li>
             </ul>
           </li>
@@ -222,6 +257,7 @@
         </div>
       </div>
     </header>
+
     <!-- 獨立頁面頁首橫幅 -->
     <section class="relative overflow-hidden border-b border-gold/20 bg-white/80 px-6 py-14 backdrop-blur-[2px] md:py-20">
       <div class="pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true">
@@ -239,97 +275,131 @@
         <p class="font-body text-xs tracking-wider2 text-cinnabar sm:text-sm">PUBLIC INFORMATION · CONSULTATION</p>
         <h1 class="mt-3 font-display text-3xl font-black tracking-wide text-ink sm:text-4xl md:text-5xl">公開資訊｜問事時間</h1>
         <div class="mt-5 h-px w-16 bg-gold"></div>
-        <p class="mt-5 max-w-2xl font-body text-sm leading-loose text-ink/75 sm:text-base">公開玉聖府濟世問事之固定時段、掛號方式與現場注意事項。</p>
-        <div class="mt-8"><div class="flex flex-wrap gap-3">
-  <a href="./consultation.html" class="rounded-sm bg-cinnabar px-5 py-2 font-body text-sm font-bold text-paper" aria-current="page">問事時間</a>
-  <a href="./worship-hours.html" class="rounded-sm border border-gold/50 bg-paper/90 px-5 py-2 font-body text-sm text-ink transition-colors hover:border-cinnabar hover:text-cinnabar">參拜時間</a>
-</div></div>
+        <p class="mt-5 max-w-2xl font-body text-sm leading-loose text-ink/75 sm:text-base">公開玉聖府問事服務固定時段、參拜神尊與電話預約方式。</p>
+        <div class="mt-8">
+          <div class="flex flex-wrap gap-3">
+            <a href="./consultation.html" class="rounded-sm bg-cinnabar px-5 py-2 font-body text-sm font-bold text-paper" aria-current="page">問事時間</a>
+            <a href="./worship-hours.html" class="rounded-sm border border-gold/50 bg-paper/90 px-5 py-2 font-body text-sm text-ink transition-colors hover:border-cinnabar hover:text-cinnabar">參拜時間</a>
+          </div>
+        </div>
       </div>
     </section>
+
     <main class="flex-1">
-      <!-- 區塊一：問事服務時段 -->
+      <!-- 區塊一：重要提醒與問事服務時段 -->
       <section class="bg-paper/85 px-6 py-16 backdrop-blur-[2px] md:py-20">
         <div class="mx-auto max-w-5xl">
-          <div class="rounded-sm border-l-4 border-cinnabar bg-white/90 px-5 py-4 shadow-sm">
-            <p class="font-body text-xs font-bold tracking-wider2 text-cinnabar">重要提醒</p>
-            <p class="mt-1 font-body text-sm leading-relaxed text-ink/85">
-              【待填：若遇重大祭典、神尊聖誕或臨時休辦，請說明最新異動將提前公告於本網站「廟宇公告活動」與官方 Facebook 粉絲專頁。】
+          <!-- 重要提醒橫幅 -->
+          <div class="rounded-sm border-l-4 border-cinnabar bg-white/95 px-6 py-5 shadow-sm">
+            <p class="unicode-rich-text text-sm font-bold tracking-wide text-cinnabar sm:text-base">🔺 重要提醒 🔺</p>
+            <p class="unicode-rich-text mt-2 text-base font-bold leading-relaxed text-ink sm:text-lg">
+              官方LINE中無法預約掛號問事，請撥打玉聖府的電話進行預約，感謝您。
             </p>
           </div>
 
           <div class="mt-12">
             <p class="font-body text-xs tracking-wider2 text-cinnabar">SCHEDULE</p>
-            <h2 class="mt-2 font-seal text-3xl font-bold text-ink">問事服務時段</h2>
+            <h2 class="unicode-rich-text mt-2 font-seal text-3xl font-bold text-ink">🏮 玉聖府_問事時間</h2>
+            <div class="mt-4 h-px w-16 bg-gold"></div>
           </div>
 
-          <div class="mt-8 grid gap-5 sm:grid-cols-2">
-            <article class="rounded-sm border border-gold/25 bg-white/85 p-6">
-              <p class="font-body text-xs font-bold tracking-wider2 text-gold">固定辦事日</p>
-              <p class="mt-3 font-display text-xl font-bold text-ink">【待填：例如每週＿、或農曆逢＿日】</p>
-              <p class="mt-2 font-body text-sm leading-relaxed text-smoke">【待填：說明依國曆或農曆排定】</p>
+          <!-- 三大固定問事時段卡片 -->
+          <div class="mt-8 grid gap-6 md:grid-cols-3">
+            <article class="flex flex-col justify-between rounded-sm border border-gold/30 bg-white/90 p-6 shadow-sm">
+              <div>
+                <span class="inline-block rounded-sm bg-cinnabar/10 px-2.5 py-0.5 font-body text-xs font-bold text-cinnabar">固定辦事日</span>
+                <h3 class="mt-4 font-display text-2xl font-bold text-ink">每週三</h3>
+                <p class="mt-3 font-display text-2xl font-black tracking-wide text-cinnabar">晚上 8:30</p>
+              </div>
+              <p class="mt-5 border-t border-ink/10 pt-3 font-body text-base font-bold text-ink/85">
+                由混元太子辦理
+              </p>
             </article>
 
-            <article class="rounded-sm border border-gold/25 bg-white/85 p-6">
-              <p class="font-body text-xs font-bold tracking-wider2 text-gold">現場掛號／報到時間</p>
-              <p class="mt-3 font-display text-xl font-bold text-ink">【待填：例如 18:30 開始登記】</p>
-              <p class="mt-2 font-body text-sm leading-relaxed text-smoke">【待填：是否有名額限制、是否採現場領取號碼牌或線上預約】</p>
+            <article class="flex flex-col justify-between rounded-sm border border-gold/30 bg-white/90 p-6 shadow-sm">
+              <div>
+                <span class="inline-block rounded-sm bg-cinnabar/10 px-2.5 py-0.5 font-body text-xs font-bold text-cinnabar">固定辦事日</span>
+                <h3 class="mt-4 font-display text-2xl font-bold text-ink">每週五</h3>
+                <p class="mt-3 font-display text-2xl font-black tracking-wide text-cinnabar">晚上 8:30</p>
+              </div>
+              <p class="mt-5 border-t border-ink/10 pt-3 font-body text-base font-bold text-ink/85">
+                由大聖爺辦理
+              </p>
             </article>
 
-            <article class="rounded-sm border border-gold/25 bg-white/85 p-6">
-              <p class="font-body text-xs font-bold tracking-wider2 text-gold">正式開辦時間</p>
-              <p class="mt-3 font-display text-xl font-bold text-ink">【待填：例如 19:30 開始濟世】</p>
-              <p class="mt-2 font-body text-sm leading-relaxed text-smoke">【待填：依現場號碼順序叫號辦理】</p>
+            <article class="flex flex-col justify-between rounded-sm border border-gold/30 bg-white/90 p-6 shadow-sm">
+              <div>
+                <span class="inline-block rounded-sm bg-cinnabar/10 px-2.5 py-0.5 font-body text-xs font-bold text-cinnabar">固定辦事日</span>
+                <h3 class="mt-4 font-display text-2xl font-bold text-ink">每週六</h3>
+                <p class="mt-3 font-display text-2xl font-black tracking-wide text-cinnabar">下午 2:00</p>
+              </div>
+              <p class="mt-5 border-t border-ink/10 pt-3 font-body text-base font-bold text-ink/85">
+                由大聖爺辦理
+              </p>
             </article>
+          </div>
 
-            <article class="rounded-sm border border-gold/25 bg-white/85 p-6">
-              <p class="font-body text-xs font-bold tracking-wider2 text-gold">休辦／暫停說明</p>
-              <p class="mt-3 font-display text-xl font-bold text-ink">【待填：例如農曆年假、特定祭典日休辦】</p>
-              <p class="mt-2 font-body text-sm leading-relaxed text-smoke">出發前可先致電 04-7719238 或查看官方粉專確認。</p>
-            </article>
+          <!-- 電話預約專區 -->
+          <div class="mt-8 flex flex-col justify-between gap-5 rounded-sm border border-gold/40 bg-ink p-6 text-paper sm:flex-row sm:items-center sm:p-8">
+            <div>
+              <p class="unicode-rich-text text-xs font-bold tracking-wider2 text-gold">RESERVATION BY PHONE</p>
+              <p class="unicode-rich-text mt-2 font-display text-xl font-bold text-paper sm:text-2xl">
+                ☎️ 玉聖府電話：<a href="tel:04-7719238" class="text-gold underline-offset-4 hover:underline">04-7719238</a>
+              </p>
+              <p class="mt-1.5 font-body text-sm text-paper/80">問事服務請打電話預約（官方LINE中無法做問事預約掛號）</p>
+            </div>
+            <a
+              href="tel:04-7719238"
+              class="unicode-rich-text w-fit shrink-0 rounded-sm bg-cinnabar px-6 py-3 font-body text-sm font-bold text-paper transition-colors hover:bg-cinnabar/85"
+            >
+              ☎️ 立即撥打電話預約
+            </a>
           </div>
         </div>
       </section>
 
-    <div class="incense-divider bg-paper/85" aria-hidden="true">
-      <svg viewBox="0 0 400 96" preserveAspectRatio="none" class="mx-auto h-full w-full max-w-3xl">
-        <path class="incense-path" d="M10,48 C 60,10 100,86 150,48 S 240,10 280,48 S 360,86 390,48" />
-      </svg>
-    </div>
+      <div class="incense-divider bg-paper/85" aria-hidden="true">
+        <svg viewBox="0 0 400 96" preserveAspectRatio="none" class="mx-auto h-full w-full max-w-3xl">
+          <path class="incense-path" d="M10,48 C 60,10 100,86 150,48 S 240,10 280,48 S 360,86 390,48" />
+        </svg>
+      </div>
 
-      <!-- 區塊二：問事掛號與現場流程 -->
+      <!-- 區塊二：問事預約與現場流程 -->
       <section class="bg-white/80 px-6 py-16 backdrop-blur-[2px] md:py-20">
         <div class="mx-auto max-w-5xl">
           <p class="font-body text-xs tracking-wider2 text-cinnabar">PROCESS</p>
-          <h2 class="mt-2 font-seal text-3xl font-bold text-ink">問事掛號與現場流程</h2>
+          <h2 class="mt-2 font-seal text-3xl font-bold text-ink">問事預約掛號與現場流程</h2>
           <div class="mt-4 h-px w-16 bg-gold"></div>
 
           <ol class="mt-10 grid gap-6 md:grid-cols-2">
             <li class="flex gap-5 rounded-sm border border-gold/25 bg-paper/75 p-6">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-ink font-display text-lg font-bold text-gold">01</span>
               <div>
-                <h3 class="font-display text-lg font-bold text-ink">掛號登記</h3>
-                <p class="mt-2 font-body text-sm leading-loose text-ink/75">【待填：說明現場領取號碼牌、填寫掛號單，或透過官方管道預約之方式。】</p>
+                <h3 class="font-display text-lg font-bold text-ink">電話預約掛號</h3>
+                <p class="mt-2 font-body text-sm leading-loose text-ink/85">
+                  請撥打玉聖府電話 <a href="tel:04-7719238" class="font-bold text-cinnabar hover:underline">04-7719238</a> 進行問事預約掛號。
+                </p>
               </div>
             </li>
             <li class="flex gap-5 rounded-sm border border-gold/25 bg-paper/75 p-6">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-ink font-display text-lg font-bold text-gold">02</span>
               <div>
-                <h3 class="font-display text-lg font-bold text-ink">準備基本資料</h3>
-                <p class="mt-2 font-body text-sm leading-loose text-ink/75">【待填：請說明需準備之資料，例如問事者姓名、農曆出生年月日時辰、居住地址與欲請示事項。】</p>
+                <h3 class="font-display text-lg font-bold text-ink">報到與參拜</h3>
+                <p class="mt-2 font-body text-sm leading-loose text-ink/75"> 敬請於預約時間前到達，先向眾神參拜再進行報到。 </p>
               </div>
             </li>
             <li class="flex gap-5 rounded-sm border border-gold/25 bg-paper/75 p-6">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-ink font-display text-lg font-bold text-gold">03</span>
               <div>
-                <h3 class="font-display text-lg font-bold text-ink">虔誠候號參拜</h3>
-                <p class="mt-2 font-body text-sm leading-loose text-ink/75">【待填：報到後請先向眾神尊上香敬拜，並於指定等候區靜候工作人員叫號。】</p>
+                <h3 class="font-display text-lg font-bold text-ink">現場填寫基本資料</h3>
+                <p class="mt-2 font-body text-sm leading-loose text-ink/75"> 於現場向服務人員告知有預約掛號，服務人員會給您一張稟單填寫問事者基本資料。</p>
               </div>
             </li>
             <li class="flex gap-5 rounded-sm border border-gold/25 bg-paper/75 p-6">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-ink font-display text-lg font-bold text-gold">04</span>
               <div>
-                <h3 class="font-display text-lg font-bold text-ink">依序請示與結緣</h3>
-                <p class="mt-2 font-body text-sm leading-loose text-ink/75">【待填：輪到號碼時請依廟方人員引導就座請示，完成後依現場說明辦理相關事宜。】</p>
+                <h3 class="font-display text-lg font-bold text-ink">依序請示</h3>
+                <p class="mt-2 font-body text-sm leading-loose text-ink/75"> 廟方人員會依預約號碼叫號，請耐心等候。</p>
               </div>
             </li>
           </ol>
@@ -345,11 +415,21 @@
           <div class="mt-8 divide-y divide-ink/10 border-y border-ink/10" data-faq-group>
             <div class="py-4">
               <button type="button" class="flex w-full items-center justify-between gap-4 py-2 text-left" data-faq-btn aria-expanded="true">
-                <span class="font-display text-base font-bold text-ink sm:text-lg">問事需要費用嗎？</span>
+                <span class="font-display text-base font-bold text-ink sm:text-lg">可以用官方 LINE 預約問事嗎？</span>
                 <span class="shrink-0 font-body text-lg font-bold text-gold" data-faq-icon>－</span>
               </button>
-              <p class="mt-2 pb-2 font-body text-sm leading-loose text-ink/80" data-faq-panel>
-                【待填：請填入實際規定，例如隨喜功德、酌收掛號／金紙費或免費結緣。】
+              <p class="mt-2 pb-2 font-body text-sm leading-loose text-ink/85" data-faq-panel>
+                官方LINE中無法做問事預約掛號，如有問事服務，敬請直接撥打玉聖府電話 04-7719238 進行預約，感謝您的配合。
+              </p>
+            </div>
+
+            <div class="py-4">
+              <button type="button" class="flex w-full items-center justify-between gap-4 py-2 text-left" data-faq-btn aria-expanded="false">
+                <span class="font-display text-base font-bold text-ink sm:text-lg">問事需要費用嗎？</span>
+                <span class="shrink-0 font-body text-lg font-bold text-gold" data-faq-icon>＋</span>
+              </button>
+              <p class="mt-2 hidden pb-2 font-body text-sm leading-loose text-ink/80" data-faq-panel>
+                每次問事需繳交金紙費100元，交給服務人員或投入功德箱。其餘金紙費，依當次處理事件收取金紙費用。
               </p>
             </div>
 
@@ -359,27 +439,17 @@
                 <span class="shrink-0 font-body text-lg font-bold text-gold" data-faq-icon>＋</span>
               </button>
               <p class="mt-2 hidden pb-2 font-body text-sm leading-loose text-ink/80" data-faq-panel>
-                【待填：請填入是否開放代問，以及代問時需攜帶之資料或衣物規範。】
+                可代問的範圍以 1.直系親屬 2.親兄弟姊妹 為主。 </br> 不可代問: 朋友 或同事，如有需求敬請當事人自行或一同前來問事。
               </p>
             </div>
 
             <div class="py-4">
               <button type="button" class="flex w-full items-center justify-between gap-4 py-2 text-left" data-faq-btn aria-expanded="false">
-                <span class="font-display text-base font-bold text-ink sm:text-lg">如果錯過叫號怎麼辦？</span>
+                <span class="font-display text-base font-bold text-ink sm:text-lg">如何確認當日是否有休辦？</span>
                 <span class="shrink-0 font-body text-lg font-bold text-gold" data-faq-icon>＋</span>
               </button>
               <p class="mt-2 hidden pb-2 font-body text-sm leading-loose text-ink/80" data-faq-panel>
-                【待填：請填入過號處理規則。】
-              </p>
-            </div>
-
-            <div class="py-4">
-              <button type="button" class="flex w-full items-center justify-between gap-4 py-2 text-left" data-faq-btn aria-expanded="false">
-                <span class="font-display text-base font-bold text-ink sm:text-lg">如何確認當日是否有正常問事？</span>
-                <span class="shrink-0 font-body text-lg font-bold text-gold" data-faq-icon>＋</span>
-              </button>
-              <p class="mt-2 hidden pb-2 font-body text-sm leading-loose text-ink/80" data-faq-panel>
-                建議於前往前查看本網站「廟宇公告活動」頁、玉聖府 Facebook 官方粉絲專頁，或撥打本府電話 04-7719238 洽詢。
+                建議於前往前查看「玉聖府 Facebook 官方社團」或「玉聖府 Facebook 官方粉絲專頁」，或撥打本府電話 04-7719238 洽詢。
               </p>
             </div>
           </div>
@@ -391,19 +461,20 @@
         <div class="mx-auto flex max-w-5xl flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
             <p class="font-body text-xs tracking-wider2 text-gold">CONTACT</p>
-            <h2 class="mt-2 font-display text-2xl font-bold">出發前確認與洽詢</h2>
+            <h2 class="mt-2 font-display text-2xl font-bold">預約與洽詢資訊</h2>
             <p class="mt-2 font-body text-sm leading-relaxed text-paper/75">
               地址：彰化縣鹿港鎮頂番里鹿和路四段423巷58弄48號<br />
-              電話：<a href="tel:04-7719238" class="font-bold text-gold hover:underline">04-7719238</a>
+              電話：<a href="tel:04-7719238" class="font-bold text-gold hover:underline">04-7719238</a>（問事服務請打電話預約）
             </p>
           </div>
           <div class="flex flex-wrap gap-3">
-            <a href="./announcements.html" class="rounded-sm bg-cinnabar px-5 py-2.5 font-body text-sm font-bold text-paper transition-colors hover:bg-cinnabar/85">查看最新異動公告</a>
+            <a href="./announcements.html" class="rounded-sm bg-cinnabar px-5 py-2.5 font-body text-sm font-bold text-paper transition-colors hover:bg-cinnabar/85">查看最新活動</a>
             <a href="./worship-hours.html" class="rounded-sm border border-gold px-5 py-2.5 font-body text-sm text-gold transition-colors hover:bg-gold hover:text-ink">查看參拜時間與地圖</a>
           </div>
         </div>
       </section>
     </main>
+
     <!-- 共用頁尾 -->
     <footer class="border-t border-gold/15 bg-ink px-6 py-12 text-center text-paper/60">
       <div class="mx-auto max-w-5xl">
@@ -415,7 +486,7 @@
 
         <nav class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-body text-xs text-paper/75" aria-label="頁尾快速連結">
           <a href="./index.html" class="transition-colors hover:text-gold">首頁</a>
-          <a href="./announcements.html" class="transition-colors hover:text-gold">廟宇公告活動</a>
+          <a href="./announcements.html" class="transition-colors hover:text-gold">最新活動</a>
           <a href="./consultation.html" class="transition-colors hover:text-gold">公開資訊：問事時間</a>
           <a href="./worship-hours.html" class="transition-colors hover:text-gold">公開資訊：參拜時間</a>
           <a href="./livestream-prize.html" class="transition-colors hover:text-gold">直播領獎教學</a>
@@ -537,6 +608,7 @@
       }
     })();
   </script>
+
   <!-- 常見問題手風琴互動 -->
   <script>
     (function () {
