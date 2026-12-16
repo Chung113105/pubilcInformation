@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>公開資訊：參拜時間｜玉聖府</title>
-  <meta name="description" content="彰化縣鹿港鎮玉聖府公開資訊：每日開放參拜時間（週一至週六 08:00－20:00、週日 09:00－18:00）、殿堂奉祀與交通位置。" />
+  <meta name="description" content="彰化縣鹿港鎮玉聖府公開資訊：每日開放參拜時間（週一至週六 08:00－20:00、週日 09:00－18:00）、殿堂奉祀、參拜動線與交通位置。" />
   <link rel="icon" href="./images/logo3.png" type="image/png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&family=Noto+Sans+Symbols:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap"
     rel="stylesheet"
   />
 
@@ -28,8 +28,28 @@
             smoke: '#8C8576'
           },
           fontFamily: {
-            display: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif'],
-            body: ['LXGWWenKaiMonoTC', '"Noto Sans TC"', 'sans-serif'],
+            display: [
+              'LXGWWenKaiMonoTC',
+              '"Noto Serif TC"',
+              '"Noto Sans Symbols 2"',
+              '"Noto Sans Symbols"',
+              '"Apple Color Emoji"',
+              '"Segoe UI Emoji"',
+              '"Segoe UI Symbol"',
+              '"Noto Color Emoji"',
+              'serif'
+            ],
+            body: [
+              'LXGWWenKaiMonoTC',
+              '"Noto Sans TC"',
+              '"Noto Sans Symbols 2"',
+              '"Noto Sans Symbols"',
+              '"Apple Color Emoji"',
+              '"Segoe UI Emoji"',
+              '"Segoe UI Symbol"',
+              '"Noto Color Emoji"',
+              'sans-serif'
+            ],
             chen: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif'],
             seal: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif'],
             Bakudai: ['LXGWWenKaiMonoTC', '"Noto Serif TC"', 'serif']
@@ -81,6 +101,23 @@
       background-repeat: no-repeat;
       background-size: contain;
       z-index: -1;
+    }
+
+    .unicode-rich-text {
+      font-family:
+        'LXGWWenKaiMonoTC',
+        'Noto Sans TC',
+        'Noto Sans Symbols 2',
+        'Noto Sans Symbols',
+        'Apple Color Emoji',
+        'Segoe UI Emoji',
+        'Segoe UI Symbol',
+        'Noto Color Emoji',
+        system-ui,
+        sans-serif;
+      font-variant-emoji: unicode;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .incense-divider {
@@ -137,7 +174,7 @@
             <a href="./index.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">首頁</a>
           </li>
           <li>
-            <a href="./announcements.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">廟宇公告活動</a>
+            <a href="./announcements.html" class="whitespace-nowrap py-2 transition-colors text-paper/85 hover:text-gold">最新活動</a>
           </li>
           <li class="relative" id="public-dropdown-wrapper">
             <button
@@ -159,7 +196,7 @@
                   <a href="./consultation.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors text-paper/85 hover:bg-gold/10 hover:text-gold">問事時間</a>
                 </li>
                 <li>
-                  <a href="./worship-hours.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors bg-gold/15 font-bold text-gold">參拜時間</a>
+                  <a href="./worship-hours.html" class="block whitespace-nowrap px-5 py-2.5 text-base transition-colors bg-gold/15 font-bold text-gold" aria-current="page">參拜時間</a>
                 </li>
               </ul>
             </div>
@@ -202,12 +239,12 @@
       <div id="mobile-menu" class="hidden border-t border-gold/20 bg-ink px-6 py-4 md:hidden">
         <ul class="flex flex-col gap-1 font-body text-base">
           <li><a href="./index.html" class="block py-2.5 text-paper/85 hover:text-gold">首頁</a></li>
-          <li><a href="./announcements.html" class="block py-2.5 text-paper/85 hover:text-gold">廟宇公告活動</a></li>
+          <li><a href="./announcements.html" class="block py-2.5 text-paper/85 hover:text-gold">最新活動</a></li>
           <li class="pt-2">
             <p class="py-1 text-xs font-bold tracking-wider2 text-gold">公開資訊</p>
             <ul class="ml-3 border-l border-gold/25 pl-4">
               <li><a href="./consultation.html" class="block py-2 text-paper/85 hover:text-gold">問事時間</a></li>
-              <li><a href="./worship-hours.html" class="block py-2 font-bold text-gold">參拜時間</a></li>
+              <li><a href="./worship-hours.html" class="block py-2 font-bold text-gold" aria-current="page">參拜時間</a></li>
             </ul>
           </li>
           <li><a href="./livestream-prize.html" class="block py-2.5 text-paper/85 hover:text-gold">直播領獎教學</a></li>
@@ -222,6 +259,7 @@
         </div>
       </div>
     </header>
+
     <!-- 獨立頁面頁首橫幅 -->
     <section class="relative overflow-hidden border-b border-gold/20 bg-white/80 px-6 py-14 backdrop-blur-[2px] md:py-20">
       <div class="pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true">
@@ -239,57 +277,51 @@
         <p class="font-body text-xs tracking-wider2 text-cinnabar sm:text-sm">PUBLIC INFORMATION · WORSHIP HOURS</p>
         <h1 class="mt-3 font-display text-3xl font-black tracking-wide text-ink sm:text-4xl md:text-5xl">公開資訊｜參拜時間</h1>
         <div class="mt-5 h-px w-16 bg-gold"></div>
-        <p class="mt-5 max-w-2xl font-body text-sm leading-loose text-ink/75 sm:text-base">提供玉聖府每日開放參拜時段、各殿堂奉祀神尊與交通位置資訊。</p>
-        <div class="mt-8"><div class="flex flex-wrap gap-3">
-  <a href="./consultation.html" class="rounded-sm border border-gold/50 bg-paper/90 px-5 py-2 font-body text-sm text-ink transition-colors hover:border-cinnabar hover:text-cinnabar">問事時間</a>
-  <a href="./worship-hours.html" class="rounded-sm bg-cinnabar px-5 py-2 font-body text-sm font-bold text-paper" aria-current="page">參拜時間</a>
-</div></div>
+        <p class="mt-5 max-w-2xl font-body text-sm leading-loose text-ink/75 sm:text-base">提供玉聖府每日開放參拜時段、各殿堂奉祀神尊、參拜動線與交通位置資訊。</p>
+        <div class="mt-8">
+          <div class="flex flex-wrap gap-3">
+            <a href="./consultation.html" class="rounded-sm border border-gold/50 bg-paper/90 px-5 py-2 font-body text-sm text-ink transition-colors hover:border-cinnabar hover:text-cinnabar">問事時間</a>
+            <a href="./worship-hours.html" class="rounded-sm bg-cinnabar px-5 py-2 font-body text-sm font-bold text-paper" aria-current="page">參拜時間</a>
+          </div>
+        </div>
       </div>
     </section>
+
     <main class="flex-1">
-      <!-- 區塊一：每日開放參拜時間（真實資料來自原網站 site.json） -->
+      <!-- 區塊一：每日開放參拜時間（常態與假日雙欄排版） -->
       <section class="bg-paper/85 px-6 py-16 backdrop-blur-[2px] md:py-20">
         <div class="mx-auto max-w-5xl">
           <p class="font-body text-xs tracking-wider2 text-cinnabar">OPENING HOURS</p>
           <h2 class="mt-2 font-seal text-3xl font-bold text-ink">開放參拜時間</h2>
           <div class="mt-4 h-px w-16 bg-gold"></div>
 
-          <div class="mt-10 grid gap-6 md:grid-cols-3">
-            <article class="flex flex-col justify-between rounded-sm border border-gold/30 bg-white/90 p-6 shadow-sm">
+          <div class="mt-10 grid gap-6 md:grid-cols-2">
+            <article class="flex flex-col justify-between rounded-sm border border-gold/30 bg-white/90 p-7 shadow-sm">
               <div>
                 <span class="inline-block rounded-sm bg-cinnabar/10 px-2.5 py-0.5 font-body text-xs font-bold text-cinnabar">常態開放</span>
-                <h3 class="mt-4 font-display text-xl font-bold text-ink">週一至週六</h3>
-                <p class="mt-3 font-display text-2xl font-black tracking-wide text-cinnabar">08:00 － 20:00</p>
+                <h3 class="mt-4 font-display text-2xl font-bold text-ink">週一至週六</h3>
+                <p class="mt-3 font-display text-3xl font-black tracking-wide text-cinnabar">08:00 － 20:00</p>
               </div>
-              <p class="mt-4 border-t border-ink/10 pt-3 font-body text-xs leading-relaxed text-smoke">一般平日與週六開放參拜時段</p>
+              <p class="mt-5 border-t border-ink/10 pt-3 font-body text-xs leading-relaxed text-smoke">一般平日與週六開放參拜時段</p>
             </article>
 
-            <article class="flex flex-col justify-between rounded-sm border border-gold/30 bg-white/90 p-6 shadow-sm">
+            <article class="flex flex-col justify-between rounded-sm border border-gold/30 bg-white/90 p-7 shadow-sm">
               <div>
                 <span class="inline-block rounded-sm bg-cinnabar/10 px-2.5 py-0.5 font-body text-xs font-bold text-cinnabar">假日開放</span>
-                <h3 class="mt-4 font-display text-xl font-bold text-ink">週日</h3>
-                <p class="mt-3 font-display text-2xl font-black tracking-wide text-cinnabar">09:00 － 18:00</p>
+                <h3 class="mt-4 font-display text-2xl font-bold text-ink">週日</h3>
+                <p class="mt-3 font-display text-3xl font-black tracking-wide text-cinnabar">09:00 － 18:00</p>
               </div>
-              <p class="mt-4 border-t border-ink/10 pt-3 font-body text-xs leading-relaxed text-smoke">週日開放參拜時段</p>
-            </article>
-
-            <article class="flex flex-col justify-between rounded-sm border border-gold/30 bg-white/90 p-6 shadow-sm">
-              <div>
-                <span class="inline-block rounded-sm bg-gold/20 px-2.5 py-0.5 font-body text-xs font-bold text-ink">節慶說明</span>
-                <h3 class="mt-4 font-display text-xl font-bold text-ink">初一、十五與重要祭典日</h3>
-                <p class="mt-3 font-display text-lg font-bold tracking-wide text-cinnabar">【待填：是否延長開放或維持常態時間】</p>
-              </div>
-              <p class="mt-4 border-t border-ink/10 pt-3 font-body text-xs leading-relaxed text-smoke">【待填：如農曆春節、神尊聖誕等特殊日期開放規定】</p>
+              <p class="mt-5 border-t border-ink/10 pt-3 font-body text-xs leading-relaxed text-smoke">週日開放參拜時段</p>
             </article>
           </div>
         </div>
       </section>
 
-    <div class="incense-divider bg-paper/85" aria-hidden="true">
-      <svg viewBox="0 0 400 96" preserveAspectRatio="none" class="mx-auto h-full w-full max-w-3xl">
-        <path class="incense-path" d="M10,48 C 60,10 100,86 150,48 S 240,10 280,48 S 360,86 390,48" />
-      </svg>
-    </div>
+      <div class="incense-divider bg-paper/85" aria-hidden="true">
+        <svg viewBox="0 0 400 96" preserveAspectRatio="none" class="mx-auto h-full w-full max-w-3xl">
+          <path class="incense-path" d="M10,48 C 60,10 100,86 150,48 S 240,10 280,48 S 360,86 390,48" />
+        </svg>
+      </div>
 
       <!-- 區塊二：殿堂分布與奉祀神尊（引用原網站三大殿堂真實資料與圖片） -->
       <section class="bg-white/80 px-6 py-16 backdrop-blur-[2px] md:py-20">
@@ -364,30 +396,15 @@
         </div>
       </section>
 
-      <!-- 區塊三：參拜禮儀與現場須知 -->
-      <section class="bg-paper/85 px-6 py-16 backdrop-blur-[2px] md:py-20">
+      <!-- 區塊三：參拜動線（圖片展示區，支援單張或多張與點擊放大檢視） -->
+      <section id="worship-route" class="bg-paper/85 px-6 py-16 backdrop-blur-[2px] md:py-20">
         <div class="mx-auto max-w-5xl">
-          <p class="font-body text-xs tracking-wider2 text-cinnabar">WORSHIP GUIDELINES</p>
-          <h2 class="mt-2 font-seal text-3xl font-bold text-ink">參拜禮儀與現場須知</h2>
+          <p class="font-body text-xs tracking-wider2 text-cinnabar">WORSHIP ROUTE</p>
+          <h2 class="mt-2 font-seal text-3xl font-bold text-ink">參拜動線</h2>
+          <div class="mt-4 h-px w-16 bg-gold"></div>
 
-          <div class="mt-8 grid gap-5 sm:grid-cols-2">
-            <article class="rounded-sm border border-gold/25 bg-white/85 p-6">
-              <h3 class="font-display text-lg font-bold text-ink">參拜動線與爐數</h3>
-              <p class="mt-2 font-body text-sm leading-loose text-smoke">【待填：請說明各殿堂參拜順序與使用香支數量，例如天公爐、主殿瑤池仙境、大聖太子殿、開基王爺殿之參拜順序。】</p>
-            </article>
-            <article class="rounded-sm border border-gold/25 bg-white/85 p-6">
-              <h3 class="font-display text-lg font-bold text-ink">香燭與金紙準備</h3>
-              <p class="mt-2 font-body text-sm leading-loose text-smoke">【待填：請說明廟內是否備有香品金紙、隨喜添油香或減香環保規範。】</p>
-            </article>
-            <article class="rounded-sm border border-gold/25 bg-white/85 p-6">
-              <h3 class="font-display text-lg font-bold text-ink">供品與服儀禮儀</h3>
-              <p class="mt-2 font-body text-sm leading-loose text-smoke">【待填：請說明供品建議、禁拜事項（若有）及入殿衣著禮儀。】</p>
-            </article>
-            <article class="rounded-sm border border-gold/25 bg-white/85 p-6">
-              <h3 class="font-display text-lg font-bold text-ink">停車與周邊交通</h3>
-              <p class="mt-2 font-body text-sm leading-loose text-smoke">【待填：請說明汽機車停放位置、巷道進出提醒或無障礙動線資訊。】</p>
-            </article>
-          </div>
+          <!-- 參拜動線圖片展示容器（由下方 WORSHIP_ROUTE_IMAGES 陣列自動渲染） -->
+          <div id="worship-route-gallery" class="mt-10 space-y-6"></div>
         </div>
       </section>
 
@@ -428,6 +445,34 @@
         </div>
       </section>
     </main>
+
+    <!-- 參拜動線圖片放大檢視燈箱（Lightbox） -->
+    <div
+      id="image-lightbox"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/85 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="放大檢視參拜動線圖片"
+    >
+      <div class="relative flex max-h-[92vh] max-w-5xl flex-col items-center">
+        <button
+          type="button"
+          id="lightbox-close"
+          class="mb-3 ml-auto rounded-sm border border-gold/40 bg-ink/90 px-3.5 py-1.5 font-body text-sm text-paper transition-colors hover:border-gold hover:text-gold"
+          aria-label="關閉圖片預覽"
+        >
+          關閉 ✕
+        </button>
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[78vh] w-auto max-w-full rounded-sm border border-gold/30 bg-ink object-contain shadow-2xl"
+        />
+        <p id="lightbox-caption" class="unicode-rich-text mt-3 text-center text-sm text-paper/85"></p>
+      </div>
+    </div>
+
     <!-- 共用頁尾 -->
     <footer class="border-t border-gold/15 bg-ink px-6 py-12 text-center text-paper/60">
       <div class="mx-auto max-w-5xl">
@@ -439,7 +484,7 @@
 
         <nav class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-body text-xs text-paper/75" aria-label="頁尾快速連結">
           <a href="./index.html" class="transition-colors hover:text-gold">首頁</a>
-          <a href="./announcements.html" class="transition-colors hover:text-gold">廟宇公告活動</a>
+          <a href="./announcements.html" class="transition-colors hover:text-gold">最新活動</a>
           <a href="./consultation.html" class="transition-colors hover:text-gold">公開資訊：問事時間</a>
           <a href="./worship-hours.html" class="transition-colors hover:text-gold">公開資訊：參拜時間</a>
           <a href="./livestream-prize.html" class="transition-colors hover:text-gold">直播領獎教學</a>
@@ -559,6 +604,131 @@
       } else {
         paths.forEach(function (p) { p.classList.add('is-visible'); });
       }
+    })();
+  </script>
+
+  <!-- 參拜動線圖片設定與點擊放大燈箱（收到圖片後只需修改下方 WORSHIP_ROUTE_IMAGES） -->
+  <script>
+    (function () {
+      /**
+       * 編輯說明：
+       * 1. 將參拜動線圖片放進 ./images/ 資料夾（例如 ./images/worship-route.jpg）。
+       * 2. 將下方 src 填入圖片相對路徑（例如 './images/worship-route.jpg'）。
+       * 3. 若有多張參拜動線圖片，直接在陣列內新增物件即可自動排版，皆支援點擊全螢幕放大。
+       */
+      var WORSHIP_ROUTE_IMAGES = [
+        {
+          src: '',
+          alt: '玉聖府參拜動線圖',
+          caption: '【待填：請將參拜動線圖片放入 ./images/ 資料夾，並於本檔下方 WORSHIP_ROUTE_IMAGES 的 src 填入例如 ./images/worship-route.jpg 即可顯示】'
+        }
+      ];
+
+      var gallery = document.getElementById('worship-route-gallery');
+      var lightbox = document.getElementById('image-lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, alt, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        lightboxCaption.textContent = caption || '';
+        lightboxCaption.classList.toggle('hidden', !caption);
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      if (lightboxClose && lightbox) {
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+            closeLightbox();
+          }
+        });
+      }
+
+      function createPlaceholder(captionText) {
+        var box = document.createElement('div');
+        box.className = 'flex min-h-[16rem] flex-col items-center justify-center rounded-sm border border-dashed border-gold/50 bg-white/80 p-8 text-center';
+
+        var icon = document.createElement('span');
+        icon.className = 'unicode-rich-text text-4xl text-gold/70';
+        icon.textContent = '🖼️';
+
+        var title = document.createElement('p');
+        title.className = 'mt-3 font-display text-lg font-bold text-ink';
+        title.textContent = '參拜動線圖片預留區';
+
+        var msg = document.createElement('p');
+        msg.className = 'unicode-rich-text mt-2 max-w-xl text-xs leading-relaxed text-smoke sm:text-sm';
+        msg.textContent = captionText || '【待填：請填入參拜動線圖片路徑】';
+
+        box.appendChild(icon);
+        box.appendChild(title);
+        box.appendChild(msg);
+        return box;
+      }
+
+      function renderWorshipRoute() {
+        gallery.innerHTML = '';
+
+        WORSHIP_ROUTE_IMAGES.forEach(function (imgItem) {
+          var fig = document.createElement('figure');
+          fig.className = 'overflow-hidden rounded-sm border border-gold/30 bg-white/90 shadow-sm';
+
+          if (imgItem.src && imgItem.src.trim() !== '') {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'group relative block w-full overflow-hidden bg-paper/40 text-left';
+            btn.setAttribute('aria-label', '點擊放大檢視：' + (imgItem.alt || '玉聖府參拜動線圖'));
+
+            var img = document.createElement('img');
+            img.src = imgItem.src;
+            img.alt = imgItem.alt || '玉聖府參拜動線圖';
+            img.loading = 'lazy';
+            img.className = 'mx-auto max-h-[44rem] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]';
+
+            img.addEventListener('error', function () {
+              fig.innerHTML = '';
+              fig.className = '';
+              fig.appendChild(createPlaceholder('找不到圖片檔案（' + imgItem.src + '），請確認圖片已放入對應資料夾。'));
+            });
+
+            btn.addEventListener('click', function () {
+              openLightbox(imgItem.src, imgItem.alt, imgItem.caption);
+            });
+
+            btn.appendChild(img);
+            fig.appendChild(btn);
+
+            if (imgItem.caption) {
+              var cap = document.createElement('figcaption');
+              cap.className = 'unicode-rich-text border-t border-gold/15 bg-white/90 px-5 py-3 text-center text-xs leading-relaxed text-smoke sm:text-sm';
+              cap.textContent = imgItem.caption;
+              fig.appendChild(cap);
+            }
+          } else {
+            fig.className = '';
+            fig.appendChild(createPlaceholder(imgItem.caption));
+          }
+
+          gallery.appendChild(fig);
+        });
+      }
+
+      renderWorshipRoute();
     })();
   </script>
 </body>
