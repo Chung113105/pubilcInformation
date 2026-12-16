@@ -228,29 +228,25 @@
       );
     }).join('');
 
-    var desktopFontBtnsHtml = SITE_CONFIG.fontSizeOptions.map(function (opt) {
-      return '<button type="button" data-font-btn="' + opt.key + '" class="rounded-sm px-2 py-1 text-paper/80 transition-colors hover:text-gold">' + escHtml(opt.label) + '</button>';
-    }).join('');
-
-    var mobileFontBtnsHtml = SITE_CONFIG.fontSizeOptions.map(function (opt) {
-      return '<button type="button" data-font-btn="' + opt.key + '" class="rounded-sm border border-gold/30 px-2.5 py-1">' + escHtml(opt.label) + '</button>';
+    var fontBtnsHtml = SITE_CONFIG.fontSizeOptions.map(function (opt) {
+      return '<button type="button" data-font-btn="' + opt.key + '" class="whitespace-nowrap rounded-sm px-2 py-1 text-paper/85 transition-colors hover:text-gold sm:px-2.5">' + escHtml(opt.label) + '</button>';
     }).join('');
 
     host.innerHTML =
       '<header class="sticky top-0 z-50 border-b border-gold/20 bg-ink/95 backdrop-blur">' +
-        '<nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 md:py-6" aria-label="主導覽列">' +
-          '<a href="' + escHtml(logoHref) + '" class="flex shrink-0 items-center gap-3 font-display text-xl font-bold tracking-wider2 text-paper">' +
-            '<img src="' + escHtml(SITE_CONFIG.logoSrc) + '" alt="' + escHtml(SITE_CONFIG.templeName) + '" class="h-11 w-auto object-contain md:h-12" onerror="this.style.display=\'none\';this.nextElementSibling.classList.remove(\'hidden\');" />' +
-            '<span class="hidden text-gold">' + escHtml(SITE_CONFIG.templeName) + '</span>' +
+        '<nav class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 md:py-6" aria-label="主導覽列">' +
+          '<a href="' + escHtml(logoHref) + '" class="flex shrink-0 items-center gap-2 font-display text-xl font-bold tracking-wider2 text-paper">' +
+            '<img src="' + escHtml(SITE_CONFIG.logoSrc) + '" alt="' + escHtml(SITE_CONFIG.templeName) + '" class="h-9 w-auto object-contain sm:h-11 md:h-12" onerror="this.style.display=\'none\';this.nextElementSibling.classList.remove(\'hidden\');" />' +
+            '<span class="hidden text-base text-gold sm:text-xl">' + escHtml(SITE_CONFIG.templeName) + '</span>' +
           '</a>' +
           '<ul class="hidden items-center gap-6 font-body text-base tracking-wide lg:gap-8 lg:text-lg md:flex">' +
             desktopItemsHtml +
           '</ul>' +
-          '<div class="flex items-center gap-3">' +
-            '<div class="hidden items-center rounded-sm border border-gold/30 p-0.5 text-xs sm:flex" role="group" aria-label="字體大小切換">' +
-              desktopFontBtnsHtml +
+          '<div class="flex shrink-0 items-center gap-1.5 sm:gap-3">' +
+            '<div class="flex items-center rounded-sm border border-gold/40 bg-ink/80 p-0.5 text-[13px] leading-none sm:text-xs" role="group" aria-label="字體大小切換">' +
+              fontBtnsHtml +
             '</div>' +
-            '<button type="button" id="mobile-menu-btn" class="rounded-sm p-2 text-paper md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="切換導覽選單">' +
+            '<button type="button" id="mobile-menu-btn" class="rounded-sm p-1.5 text-paper sm:p-2 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="切換導覽選單">' +
               '<svg id="mobile-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18" /></svg>' +
               '<svg id="mobile-icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6l-12 12" /></svg>' +
             '</button>' +
@@ -260,10 +256,6 @@
           '<ul class="flex flex-col gap-1 font-body text-base">' +
             mobileItemsHtml +
           '</ul>' +
-          '<div class="mt-4 flex flex-wrap items-center gap-2 border-t border-gold/15 pt-4 text-xs text-paper/70">' +
-            '<span>字體大小：</span>' +
-            mobileFontBtnsHtml +
-          '</div>' +
         '</div>' +
       '</header>';
   }
