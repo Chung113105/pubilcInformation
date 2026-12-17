@@ -104,7 +104,35 @@
           if (!block.trim()) return;
 
           var lines = block.split('\n');
-          var item = { title: '', date: '', textLines: [], images: [] };
+          var item = { title: '', date: '', segments: [] };
+          var currentTextLines = [];
+          var currentImages = [];
+
+          function flushText() {
+            while (currentTextLines.length > 0 && currentTextLines[0].trim() === '') {
+              currentTextLines.shift();
+            }
+            while (currentTextLines.length > 0 && currentTextLines[currentTextLines.length - 1].trim() === '') {
+              currentTextLines.pop();
+            }
+            if (currentTextLines.length > 0) {
+              item.segments.push({
+                type: 'text',
+                text: currentTextLines.join('\n')
+              });
+            }
+            currentTextLines = [];
+          }
+
+          function flushImages() {
+            if (currentImages.length > 0) {
+              item.segments.push({
+                type: 'images',
+                images: currentImages
+              });
+            }
+            currentImages = [];
+          }
 
           lines.forEach(function (line) {
             var titleMatch = line.match(/^[ \t]*標題[：:][ \t]*(.*)$/);
@@ -119,8 +147,11 @@
               var rawImgVal = imgMatch[1].trim();
               if (!rawImgVal) return;
 
+              // 遇見圖片行時，先把前面的文字段落輸出，讓圖片直接安插在文章原位置
+              flushText();
+
               if (rawImgVal.indexOf('【待填') === 0) {
-                item.images.push({ src: '', alt: item.title || '活動圖片預留位置', caption: rawImgVal });
+                currentImages.push({ src: '', alt: item.title || '活動圖片預留位置', caption: rawImgVal });
                 return;
               }
 
@@ -129,7 +160,7 @@
               var caption = sepIdx !== -1 ? rawImgVal.slice(sepIdx + 1).trim() : '';
 
               if (!rawPath) {
-                item.images.push({
+                currentImages.push({
                   src: '',
                   alt: item.title || '活動圖片預留位置',
                   caption: caption || '【待填：請於 activities.txt 填入圖片檔名或網址】'
@@ -144,19 +175,24 @@
                 ) {
                   resolvedPath = './images/' + rawPath;
                 }
-                item.images.push({ src: resolvedPath, alt: caption || item.title || '活動圖片', caption: caption });
+                currentImages.push({ src: resolvedPath, alt: caption || item.title || '活動圖片', caption: caption });
               }
+            } else if (line.trim() === '' && currentImages.length > 0) {
+              // 圖片區後方若接續空行，暫不拆開圖片群組，方便連續放多張圖片排版
+              return;
             } else {
-              item.textLines.push(line);
+              if (currentImages.length > 0) {
+                flushImages();
+              }
+              currentTextLines.push(line);
             }
           });
 
-          while (item.textLines.length > 0 && item.textLines[0].trim() === '') item.textLines.shift();
-          while (item.textLines.length > 0 && item.textLines[item.textLines.length - 1].trim() === '') item.textLines.pop();
+          flushText();
+          flushImages();
 
-          var bodyText = item.textLines.join('\n');
-          if (item.title || item.date || bodyText || item.images.length > 0) {
-            items.push({ title: item.title, date: item.date, text: bodyText, images: item.images });
+          if (item.title || item.date || item.segments.length > 0) {
+            items.push(item);
           }
         });
 
@@ -203,65 +239,72 @@
             card.appendChild(divider);
           }
 
-          if (item.text) {
-            var textEl = document.createElement('div');
-            textEl.className = (hasHeader ? 'mt-5 ' : '') + 'unicode-rich-text text-sm leading-loose text-ink/90 sm:text-base';
-            common.appendRichTextWithLinks(textEl, item.text);
-            card.appendChild(textEl);
-          }
+          if (Array.isArray(item.segments) && item.segments.length > 0) {
+            var bodyWrap = document.createElement('div');
+            bodyWrap.className = (hasHeader ? 'mt-5 ' : '') + 'space-y-6';
 
-          if (Array.isArray(item.images) && item.images.length > 0) {
-            var gallery = document.createElement('div');
-            gallery.className = item.images.length === 1
-              ? 'mt-7 grid grid-cols-1 gap-5'
-              : 'mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2';
+            item.segments.forEach(function (seg) {
+              if (seg.type === 'text') {
+                var textEl = document.createElement('div');
+                textEl.className = 'unicode-rich-text text-sm leading-loose text-ink/90 sm:text-base';
+                common.appendRichTextWithLinks(textEl, seg.text);
+                bodyWrap.appendChild(textEl);
+              } else if (seg.type === 'images' && Array.isArray(seg.images) && seg.images.length > 0) {
+                var gallery = document.createElement('div');
+                gallery.className = seg.images.length === 1
+                  ? 'grid grid-cols-1 gap-5'
+                  : 'grid grid-cols-1 gap-5 sm:grid-cols-2';
 
-            item.images.forEach(function (imgItem) {
-              var fig = document.createElement('figure');
-              fig.className = 'overflow-hidden rounded-sm border border-gold/25 bg-paper/40';
+                seg.images.forEach(function (imgItem) {
+                  var fig = document.createElement('figure');
+                  fig.className = 'overflow-hidden rounded-sm border border-gold/25 bg-paper/40';
 
-              if (imgItem.src && imgItem.src.trim() !== '') {
-                var btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'group relative block w-full overflow-hidden bg-ink/5 text-left';
-                btn.setAttribute('aria-label', '點擊放大檢視：' + (imgItem.alt || item.title || '活動圖片'));
+                  if (imgItem.src && imgItem.src.trim() !== '') {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'group relative block w-full overflow-hidden bg-ink/5 text-left';
+                    btn.setAttribute('aria-label', '點擊放大檢視：' + (imgItem.alt || item.title || '活動圖片'));
 
-                var img = document.createElement('img');
-                img.src = imgItem.src;
-                img.alt = imgItem.alt || item.title || '活動圖片';
-                img.loading = 'lazy';
-                img.className = item.images.length === 1
-                  ? 'mx-auto max-h-[36rem] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]'
-                  : 'h-72 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]';
+                    var img = document.createElement('img');
+                    img.src = imgItem.src;
+                    img.alt = imgItem.alt || item.title || '活動圖片';
+                    img.loading = 'lazy';
+                    img.className = seg.images.length === 1
+                      ? 'mx-auto max-h-[36rem] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]'
+                      : 'h-72 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]';
 
-                img.addEventListener('error', function () {
-                  fig.innerHTML = '';
-                  fig.className = '';
-                  fig.appendChild(createPlaceholder('找不到圖片檔案（' + imgItem.src + '），請確認圖片已放入 ./images/ 資料夾。'));
+                    img.addEventListener('error', function () {
+                      fig.innerHTML = '';
+                      fig.className = '';
+                      fig.appendChild(createPlaceholder('找不到圖片檔案（' + imgItem.src + '），請確認圖片已放入 ./images/ 資料夾且檔名大小寫一致。'));
+                    });
+
+                    btn.addEventListener('click', function () {
+                      common.openLightbox(imgItem.src, imgItem.alt, imgItem.caption);
+                    });
+
+                    btn.appendChild(img);
+                    fig.appendChild(btn);
+
+                    if (imgItem.caption) {
+                      var cap = document.createElement('figcaption');
+                      cap.className = 'unicode-rich-text border-t border-gold/15 bg-white/80 px-4 py-2.5 text-xs leading-relaxed text-smoke';
+                      common.appendRichTextWithLinks(cap, imgItem.caption);
+                      fig.appendChild(cap);
+                    }
+                  } else {
+                    fig.className = '';
+                    fig.appendChild(createPlaceholder(imgItem.caption));
+                  }
+
+                  gallery.appendChild(fig);
                 });
 
-                btn.addEventListener('click', function () {
-                  common.openLightbox(imgItem.src, imgItem.alt, imgItem.caption);
-                });
-
-                btn.appendChild(img);
-                fig.appendChild(btn);
-
-                if (imgItem.caption) {
-                  var cap = document.createElement('figcaption');
-                  cap.className = 'unicode-rich-text border-t border-gold/15 bg-white/80 px-4 py-2.5 text-xs leading-relaxed text-smoke';
-                  common.appendRichTextWithLinks(cap, imgItem.caption);
-                  fig.appendChild(cap);
-                }
-              } else {
-                fig.className = '';
-                fig.appendChild(createPlaceholder(imgItem.caption));
+                bodyWrap.appendChild(gallery);
               }
-
-              gallery.appendChild(fig);
             });
 
-            card.appendChild(gallery);
+            card.appendChild(bodyWrap);
           }
 
           feed.appendChild(card);
